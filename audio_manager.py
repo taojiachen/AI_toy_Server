@@ -74,16 +74,22 @@ class DialogSession:
     mod: str
 
     def __init__(self, ws_config: Dict[str, Any], output_audio_format: str = "pcm", audio_file_path: str = "",
-                 mod: str = "audio", recv_timeout: int = 10):
+                 mod: str = "audio", recv_timeout: int = 10, use_microphone: bool = False):
         self.audio_file_path = audio_file_path
         self.recv_timeout = recv_timeout
         self.is_audio_file_input = self.audio_file_path != ""
+        self.use_microphone = use_microphone  # 新增参数，标识是否使用电脑麦克风
+        
+        # 无论在什么模式下都初始化say_hello_over_event
+        self.say_hello_over_event = asyncio.Event()
+        
         if self.is_audio_file_input:
             mod = 'audio_file'
-        else:
-            self.say_hello_over_event = asyncio.Event()
+        elif not self.use_microphone:
+            mod = 'esp_audio'  # 默认使用ESP音频输入
+        
         self.mod = mod
-
+        
         self.session_id = str(uuid.uuid4())
         self.client = RealtimeDialogClient(config=ws_config, session_id=self.session_id,
                                            output_audio_format=output_audio_format, mod=mod, recv_timeout=recv_timeout)
@@ -120,6 +126,8 @@ class DialogSession:
                 # 从队列获取音频数据
                 audio_data = self.audio_queue.get(timeout=1.0)
                 if audio_data is not None:
+                    # 添加播放日志
+                    print(f"播放音频数据: {len(audio_data)} 字节")
                     self.output_stream.write(audio_data)
             except queue.Empty:
                 # 队列为空时等待一小段时间
@@ -133,10 +141,10 @@ class DialogSession:
             return
         """处理服务器响应"""
         if response['message_type'] == 'SERVER_ACK' and isinstance(response.get('payload_msg'), bytes):
-            # print(f"\n接收到音频数据: {len(response['payload_msg'])} 字节")
-            if self.is_sending_chat_tts_text:
-                return
+            # 添加详细日志，帮助调试
+            print(f"\n接收到音频数据: {len(response['payload_msg'])} 字节")
             audio_data = response['payload_msg']
+            # 确保所有音频数据都放入队列，不再检查is_sending_chat_tts_text状态
             if not self.is_audio_file_input:
                 self.audio_queue.put(audio_data)
             self.audio_buffer += audio_data
@@ -147,21 +155,23 @@ class DialogSession:
 
             if event == 450:
                 print(f"清空缓存音频: {response['session_id']}")
+                # 只清空队列，保留音频缓冲区用于保存到文件
                 while not self.audio_queue.empty():
                     try:
                         self.audio_queue.get_nowait()
                     except queue.Empty:
                         continue
-                self.is_user_querying = True
-
-            if event == 350 and self.is_sending_chat_tts_text and payload_msg.get("tts_type") in ["chat_tts_text", "external_rag"]:
+                self.is_user_querying = False
+    
+            if event == 350 and payload_msg.get("tts_type") in ["chat_tts_text", "external_rag"]:
+                # 修改：无论is_sending_chat_tts_text状态如何，都在tts_type匹配时重置标志
                 while not self.audio_queue.empty():
                     try:
                         self.audio_queue.get_nowait()
                     except queue.Empty:
                         continue
                 self.is_sending_chat_tts_text = False
-
+    
             if event == 459:
                 self.is_user_querying = False
                 if random.randint(0, 100000)%1000 == 0:
@@ -171,6 +181,34 @@ class DialogSession:
         elif response['message_type'] == 'SERVER_ERROR':
             print(f"服务器错误: {response['payload_msg']}")
             raise Exception("服务器错误")
+        
+    async def restart_receive_loop(self):
+        """重启接收循环，用于esp_websocket_server.py调用"""
+        print("重启接收循环...")
+        # 取消现有接收循环任务（如果存在）
+        if hasattr(self, '_receive_loop_task') and self._receive_loop_task and not self._receive_loop_task.done():
+            self._receive_loop_task.cancel()
+            try:
+                await self._receive_loop_task
+            except asyncio.CancelledError:
+                pass
+        
+        # 重置会话状态
+        self.is_session_finished = False
+        self.is_user_querying = False
+        self.is_sending_chat_tts_text = False
+        self.audio_buffer = b''
+        
+        # 清空音频队列
+        while not self.audio_queue.empty():
+            try:
+                self.audio_queue.get_nowait()
+            except queue.Empty:
+                break
+        
+        # 创建新的接收循环任务
+        self._receive_loop_task = asyncio.create_task(self.receive_loop())
+        print("接收循环已重启")
 
     async def trigger_chat_tts_text(self):
         """概率触发发送ChatTTSText请求"""
@@ -336,16 +374,28 @@ class DialogSession:
 
             if self.mod == "text":
                 asyncio.create_task(self.process_text_input())
-                asyncio.create_task(self.receive_loop())
+                # 使用_task属性存储receive_loop任务
+                self._receive_loop_task = asyncio.create_task(self.receive_loop())
                 while self.is_running:
                     await asyncio.sleep(0.1)
             else:
                 if self.is_audio_file_input:
                     asyncio.create_task(self.process_audio_file())
+                    # 直接等待receive_loop完成
                     await self.receive_loop()
-                else:
+                elif self.use_microphone:
+                    # 只有明确指定使用麦克风时才启动麦克风
                     asyncio.create_task(self.process_microphone_input())
-                    asyncio.create_task(self.receive_loop())
+                    # 使用_task属性存储receive_loop任务
+                    self._receive_loop_task = asyncio.create_task(self.receive_loop())
+                    while self.is_running:
+                        await asyncio.sleep(0.1)
+                else:
+                    # 默认使用ESP音频输入，不启动麦克风
+                    await self.client.say_hello()
+                    # 使用_task属性存储receive_loop任务
+                    self._receive_loop_task = asyncio.create_task(self.receive_loop())
+                    # 等待receive_loop完成或会话结束
                     while self.is_running:
                         await asyncio.sleep(0.1)
 

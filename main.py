@@ -11,11 +11,15 @@ async def main() -> None:
     parser.add_argument("--audio", type=str, default="", help="audio file send to server, if not set, will use microphone input.")
     parser.add_argument("--mod",type=str,default="audio",help="Use mod to select plain text input mode or audio mode, the default is audio mode")
     parser.add_argument("--recv_timeout",type=int,default=10,help="Timeout for receiving messages,value range [10,120]")
+    parser.add_argument("--use-microphone", action="store_true", help="Use computer microphone instead of ESP device audio")
 
     args = parser.parse_args()
 
     # 创建对话会话
-    session = DialogSession(ws_config=config.ws_connect_config, output_audio_format=args.format, audio_file_path=args.audio,mod=args.mod,recv_timeout=args.recv_timeout)
+    # 默认使用ESP音频输入，只有明确指定--use-microphone时才使用麦克风
+    session = DialogSession(ws_config=config.ws_connect_config, output_audio_format=args.format, 
+                          audio_file_path=args.audio, mod=args.mod, recv_timeout=args.recv_timeout,
+                          use_microphone=args.use_microphone)  # 传递参数
     
     # 创建并启动ESP WebSocket服务器
     esp_server = ESPWebSocketServer(host='0.0.0.0', port=8765)

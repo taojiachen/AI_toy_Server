@@ -2,7 +2,15 @@ import asyncio
 import websockets
 import ssl
 import os
+import sys
+import pyaudio
+import json
+import gzip
 from typing import Dict, Any, Set
+
+# 导入协议相关模块
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import protocol
 
 class ESPWebSocketServer:
     def __init__(self, host: str = '0.0.0.0', port: int = 8765, use_ssl: bool = True, 
@@ -16,6 +24,30 @@ class ESPWebSocketServer:
         self.server = None
         self.active_connections: Set[websockets.WebSocketServerProtocol] = set()
         self.dialog_session = None  # 将在启动时设置
+        
+        # 移除音频播放相关的初始化代码
+        # self.pyaudio = pyaudio.PyAudio()
+        # self.audio_stream = None
+        # self.sample_rate = 16000
+        # self.format = pyaudio.paInt16
+        # self.channels = 1
+        # self.chunk_size = 3200
+        # self._open_audio_stream()
+    
+    # 移除音频相关方法
+    # def _open_audio_stream(self):
+    #     """打开音频输出流"""
+    #     try:
+    #         self.audio_stream = self.pyaudio.open(
+    #             format=self.format,
+    #             channels=self.channels,
+    #             rate=self.sample_rate,
+    #             output=True,
+    #             frames_per_buffer=self.chunk_size
+    #         )
+    #         print(f"音频输出流已打开: {self.sample_rate}Hz, 16bit, 单声道")
+    #     except Exception as e:
+    #         print(f"打开音频输出流失败: {e}")
     
     def _create_ssl_context(self):
         """创建SSL上下文"""
@@ -32,7 +64,6 @@ class ESPWebSocketServer:
             ssl_context.load_cert_chain(certfile=self.cert_file, keyfile=self.key_file)
             
             # 对于自签名证书，通常需要放宽验证要求
-            # 注意：这在生产环境中可能不安全，但对于开发和测试环境是可以接受的
             ssl_context.check_hostname = False
             ssl_context.verify_mode = ssl.CERT_NONE
             
@@ -61,7 +92,11 @@ class ESPWebSocketServer:
         
         self.server = await websockets.serve(**server_kwargs)
         print(f"ESP WebSocket服务器已启动，监听地址: {protocol}://{self.host}:{self.port}")
-        await self.server.wait_closed()
+        try:
+            await self.server.wait_closed()
+        finally:
+            # 确保在服务器关闭时清理音频资源
+            self._cleanup_audio()
     
     async def handle_connection(self, websocket: websockets.WebSocketServerProtocol, path: str) -> None:
         """处理新的WebSocket连接"""
@@ -87,13 +122,65 @@ class ESPWebSocketServer:
     async def handle_message(self, websocket: websockets.WebSocketServerProtocol, message: str) -> None:
         """处理来自ESP的消息"""
         try:
-            # 在这里处理来自ESP的消息
+            # 处理二进制音频数据
+            if isinstance(message, bytes):
+                # 将音频数据转发给大语言模型（按照麦克风相同的处理逻辑）
+                if self.dialog_session and hasattr(self.dialog_session, 'client'):
+                    try:
+                        # 使用与麦克风相同的方法发送音频数据
+                        await self.dialog_session.client.task_request(message)
+                    except Exception as e:
+                        print(f"转发音频数据给大模型时出错: {e}")
+                return
+            
+            # 处理文本消息
             print(f"收到来自ESP的消息: {message}")
             
-            # 示例：如果ESP发送了文本消息，可以将其转发给语言模型
+            # 尝试解析JSON消息
+            try:
+                msg_data = json.loads(message)
+                
+                # 如果是设备信息消息，不需要转发给语言模型
+                if isinstance(msg_data, dict) and msg_data.get('type') == 'device_info':
+                    print(f"收到设备信息，MAC地址: {msg_data.get('mac')}")
+                    await websocket.send('{"status": "received", "message": "设备信息已接收"}')
+                    return
+                
+                # 处理wakeup消息，尝试重新连接大模型
+                if isinstance(msg_data, dict) and msg_data.get('type') == 'wakeup':
+                    print(f"收到唤醒消息，尝试重新连接大模型...")
+                    if self.dialog_session and hasattr(self.dialog_session, 'client'):
+                        try:
+                            # 先关闭现有连接（如果存在）
+                            if hasattr(self.dialog_session.client, 'close'):
+                                await self.dialog_session.client.close()
+                            # 重新连接
+                            await self.dialog_session.client.connect()
+                            # 确保restart_receive_loop方法存在并调用它
+                            if hasattr(self.dialog_session, 'restart_receive_loop'):
+                                await self.dialog_session.restart_receive_loop()
+                            else:
+                                # 如果方法不存在，直接重新发送say_hello并重启接收循环
+                                await self.dialog_session.client.say_hello()
+                                if hasattr(self.dialog_session, '_receive_loop_task') and not self.dialog_session._receive_loop_task.done():
+                                    self.dialog_session._receive_loop_task.cancel()
+                                self.dialog_session._receive_loop_task = asyncio.create_task(self.dialog_session.receive_loop())
+                                # 重置会话状态
+                                self.dialog_session.is_session_finished = False
+                                self.dialog_session.is_user_querying = False
+                                self.dialog_session.is_sending_chat_tts_text = False
+                            print("大模型重新连接成功")
+                            await websocket.send('{"status": "success", "message": "大模型重新连接成功"}')
+                        except Exception as e:
+                            print(f"大模型重新连接失败: {e}")
+                            await websocket.send('{"status": "error", "message": "大模型重新连接失败"}')
+                    return
+            except json.JSONDecodeError:
+                # 如果不是有效的JSON，继续处理
+                pass
+                
+            # 如果是文本消息，可以将其转发给语言模型
             if self.dialog_session and hasattr(self.dialog_session, 'client') and hasattr(self.dialog_session.client, 'chat_text_query'):
-                # 假设ESP发送的是纯文本或者JSON格式消息
-                # 这里简单演示，实际应用中需要根据ESP发送的消息格式进行解析
                 await self.dialog_session.client.chat_text_query(message)
                 
                 # 向ESP发送确认消息
@@ -120,7 +207,23 @@ class ESPWebSocketServer:
             self.server.close()
             await self.server.wait_closed()
             print("ESP WebSocket服务器已关闭")
-
+            # 移除音频资源清理
+            # self._cleanup_audio()
+    
+    # 移除音频资源清理方法
+    # def _cleanup_audio(self):
+    #     """清理音频资源"""
+    #     if self.audio_stream:
+    #         try:
+    #             self.audio_stream.stop_stream()
+    #             self.audio_stream.close()
+    #         except Exception:
+    #             pass
+    #     try:
+    #         self.pyaudio.terminate()
+    #     except Exception:
+    #         pass
+    
     def get_active_connections_count(self) -> int:
         """获取当前活跃的ESP连接数量"""
         return len(self.active_connections)
