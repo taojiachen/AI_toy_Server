@@ -185,7 +185,39 @@ class DialogSession:
     async def restart_receive_loop(self):
         """重启接收循环，用于esp_websocket_server.py调用"""
         print("重启接收循环...")
-        # 取消现有接收循环任务（如果存在）
+        
+        # 1. 关闭现有的音频输出流
+        if hasattr(self, 'output_stream') and self.output_stream:
+            try:
+                self.output_stream.stop_stream()
+                self.output_stream.close()
+                print("音频输出流已关闭")
+            except Exception as e:
+                print(f"关闭音频输出流时出错: {e}")
+        
+        # 2. 重新初始化音频设备管理器，确保使用正确的输出格式
+        if not self.is_audio_file_input:
+            try:
+                # 检查是否需要使用pcm_s16le格式
+                if hasattr(self, 'output_audio_format') and self.output_audio_format == 'pcm_s16le':
+                    config.output_audio_config["format"] = "pcm_s16le"
+                    config.output_audio_config["bit_size"] = pyaudio.paInt16
+                else:
+                    # 使用默认格式
+                    config.output_audio_config["format"] = "pcm"
+                    config.output_audio_config["bit_size"] = pyaudio.paFloat32
+                    
+                self.audio_device = AudioDeviceManager(
+                    AudioConfig(**config.input_audio_config),
+                    AudioConfig(**config.output_audio_config)
+                )
+                # 重新打开音频输出流
+                self.output_stream = self.audio_device.open_output_stream()
+                print(f"音频输出流已重新初始化，格式: {config.output_audio_config['bit_size']}")
+            except Exception as e:
+                print(f"重新初始化音频设备时出错: {e}")
+        
+        # 3. 取消现有接收循环任务（如果存在）
         if hasattr(self, '_receive_loop_task') and self._receive_loop_task and not self._receive_loop_task.done():
             self._receive_loop_task.cancel()
             try:
@@ -193,20 +225,28 @@ class DialogSession:
             except asyncio.CancelledError:
                 pass
         
-        # 重置会话状态
+        # 4. 重置会话状态
         self.is_session_finished = False
         self.is_user_querying = False
         self.is_sending_chat_tts_text = False
         self.audio_buffer = b''
         
-        # 清空音频队列
+        # 5. 清空音频队列
         while not self.audio_queue.empty():
             try:
                 self.audio_queue.get_nowait()
             except queue.Empty:
                 break
         
-        # 创建新的接收循环任务
+        # 6. 确保播放线程仍在运行
+        if not self.is_playing:
+            self.is_playing = True
+            self.player_thread = threading.Thread(target=self._audio_player_thread)
+            self.player_thread.daemon = True
+            self.player_thread.start()
+            print("音频播放线程已重启")
+        
+        # 7. 创建新的接收循环任务
         self._receive_loop_task = asyncio.create_task(self.receive_loop())
         print("接收循环已重启")
 
