@@ -3,6 +3,7 @@ import argparse
 
 import config
 from audio_manager import DialogSession
+from esp_websocket_server import ESPWebSocketServer
 
 async def main() -> None:
     parser = argparse.ArgumentParser(description="Real-time Dialog Client")
@@ -13,8 +14,33 @@ async def main() -> None:
 
     args = parser.parse_args()
 
+    # 创建对话会话
     session = DialogSession(ws_config=config.ws_connect_config, output_audio_format=args.format, audio_file_path=args.audio,mod=args.mod,recv_timeout=args.recv_timeout)
-    await session.start()
+    
+    # 创建并启动ESP WebSocket服务器
+    esp_server = ESPWebSocketServer(host='0.0.0.0', port=8765)
+    
+    # 定义服务器任务
+    async def start_server():
+        try:
+            await esp_server.start(session)
+        except Exception as e:
+            print(f"ESP WebSocket服务器启动失败: {e}")
+    
+    # 定义客户端任务
+    async def start_client():
+        try:
+            await session.start()
+        except Exception as e:
+            print(f"对话客户端启动失败: {e}")
+    
+    # 同时运行服务器和客户端任务
+    # 使用gather来运行两个任务，并设置return_exceptions=True以便一个任务失败不会影响另一个
+    await asyncio.gather(
+        start_server(),
+        start_client(),
+        return_exceptions=True
+    )
 
 if __name__ == "__main__":
     asyncio.run(main())
