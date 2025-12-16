@@ -24,6 +24,9 @@ async def main() -> None:
     # 创建并启动ESP WebSocket服务器
     esp_server = ESPWebSocketServer(host='0.0.0.0', port=8765)
     
+    # 设置ESP服务器引用到会话中
+    session.set_esp_server(esp_server)
+    
     # 定义服务器任务
     async def start_server():
         try:

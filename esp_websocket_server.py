@@ -7,6 +7,7 @@ import pyaudio
 import json
 import gzip
 from typing import Dict, Any, Set
+import opuslib  # 导入opus库
 
 # 导入协议相关模块
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -25,29 +26,43 @@ class ESPWebSocketServer:
         self.active_connections: Set[websockets.WebSocketServerProtocol] = set()
         self.dialog_session = None  # 将在启动时设置
         
-        # 移除音频播放相关的初始化代码
-        # self.pyaudio = pyaudio.PyAudio()
-        # self.audio_stream = None
-        # self.sample_rate = 16000
-        # self.format = pyaudio.paInt16
-        # self.channels = 1
-        # self.chunk_size = 3200
-        # self._open_audio_stream()
+        # 初始化音频播放相关配置
+        self.pyaudio = pyaudio.PyAudio()
+        self.audio_stream = None
+        # Opus通常使用48000Hz采样率，单声道
+        self.sample_rate = 48000
+        self.format = pyaudio.paInt16
+        self.channels = 1
+        self.chunk_size = 960  # 建议的Opus帧大小（20ms @48kHz）
+        self._init_opus_decoder()
+        self._open_audio_stream()
     
-    # 移除音频相关方法
-    # def _open_audio_stream(self):
-    #     """打开音频输出流"""
-    #     try:
-    #         self.audio_stream = self.pyaudio.open(
-    #             format=self.format,
-    #             channels=self.channels,
-    #             rate=self.sample_rate,
-    #             output=True,
-    #             frames_per_buffer=self.chunk_size
-    #         )
-    #         print(f"音频输出流已打开: {self.sample_rate}Hz, 16bit, 单声道")
-    #     except Exception as e:
-    #         print(f"打开音频输出流失败: {e}")
+    def _init_opus_decoder(self):
+        """初始化Opus解码器"""
+        try:
+            # 创建Opus解码器（单声道，48000Hz采样率）
+            self.opus_decoder = opuslib.Decoder(
+                sample_rate=self.sample_rate,
+                channels=self.channels
+            )
+            print("Opus解码器初始化成功")
+        except Exception as e:
+            print(f"Opus解码器初始化失败: {e}")
+            self.opus_decoder = None
+    
+    def _open_audio_stream(self):
+        """打开音频输出流"""
+        try:
+            self.audio_stream = self.pyaudio.open(
+                format=self.format,
+                channels=self.channels,
+                rate=self.sample_rate,
+                output=True,
+                frames_per_buffer=self.chunk_size
+            )
+            print(f"音频输出流已打开: {self.sample_rate}Hz, 16bit, 单声道")
+        except Exception as e:
+            print(f"打开音频输出流失败: {e}")
     
     def _create_ssl_context(self):
         """创建SSL上下文"""
@@ -95,7 +110,6 @@ class ESPWebSocketServer:
         try:
             await self.server.wait_closed()
         finally:
-            # 确保在服务器关闭时清理音频资源
             self._cleanup_audio()
     
     async def handle_connection(self, websocket: websockets.WebSocketServerProtocol, path: str) -> None:
@@ -122,18 +136,30 @@ class ESPWebSocketServer:
     async def handle_message(self, websocket: websockets.WebSocketServerProtocol, message: str) -> None:
         """处理来自ESP的消息"""
         try:
-            # 处理二进制音频数据
+            # 处理二进制音频数据（Opus编码）
             if isinstance(message, bytes):
-                # 将音频数据转发给大语言模型（按照麦克风相同的处理逻辑）
-                if self.dialog_session and hasattr(self.dialog_session, 'client'):
-                    try:
-                        # 使用与麦克风相同的方法发送音频数据
-                        await self.dialog_session.client.task_request(message)
-                    except Exception as e:
-                        print(f"转发音频数据给大模型时出错: {e}")
+                # 检查解码器是否就绪
+                if not self.opus_decoder or not self.audio_stream:
+                    print("音频解码器或输出流未就绪，无法处理音频数据")
+                    return
+                    
+                try:
+                    # 解码Opus数据为PCM
+                    pcm_data = self.opus_decoder.decode(message, self.chunk_size * 2)  # 乘以2是因为16bit采样
+                    
+                    # 播放解码后的PCM数据
+                    if self.audio_stream and self.audio_stream.is_active():
+                        self.audio_stream.write(pcm_data)
+                    
+                    # 如果需要同时转发给大语言模型，保留以下代码
+                    if self.dialog_session and hasattr(self.dialog_session, 'client'):
+                        await self.dialog_session.client.task_request(pcm_data)
+                        
+                except Exception as e:
+                    print(f"处理音频数据时出错: {e}")
                 return
             
-            # 处理文本消息
+            # 处理文本消息（保持不变）
             print(f"收到来自ESP的消息: {message}")
             
             # 尝试解析JSON消息
@@ -207,23 +233,15 @@ class ESPWebSocketServer:
             self.server.close()
             await self.server.wait_closed()
             print("ESP WebSocket服务器已关闭")
-            # 移除音频资源清理
-            # self._cleanup_audio()
+            self._cleanup_audio()
     
-    # 移除音频资源清理方法
-    # def _cleanup_audio(self):
-    #     """清理音频资源"""
-    #     if self.audio_stream:
-    #         try:
-    #             self.audio_stream.stop_stream()
-    #             self.audio_stream.close()
-    #         except Exception:
-    #             pass
-    #     try:
-    #         self.pyaudio.terminate()
-    #     except Exception:
-    #         pass
-    
-    def get_active_connections_count(self) -> int:
-        """获取当前活跃的ESP连接数量"""
-        return len(self.active_connections)
+    def _cleanup_audio(self):
+        """清理音频资源"""
+        if self.audio_stream:
+            try:
+                self.audio_stream.stop_stream()
+                self.audio_stream.close()
+            except Exception as e:
+                print(f"关闭音频流时出错: {e}")
+        if self.pyaudio:
+            self.pyaudio.terminate()
