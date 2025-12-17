@@ -5,13 +5,306 @@ import os
 import sys
 import pyaudio
 import json
-import gzip
-from typing import Dict, Any, Set
-import opuslib  # 导入opus库
+import time
+from queue import Queue, Full, Empty
+import threading
+from typing import Dict, Any, Set, Optional
+import ctypes
+import struct
+import logging
+from dataclasses import dataclass
+
+# 添加当前项目目录到系统路径
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+# 配置日志
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('esp_audio_server.log'),
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger(__name__)
+
+# 加载opus.dll
+try:
+    opus_dll_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'opus.dll')
+    if os.path.exists(opus_dll_path):
+        ctypes.CDLL(opus_dll_path)
+        logger.info(f"✅ Opus DLL加载成功: {opus_dll_path}")
+    else:
+        logger.warning(f"⚠️  Opus DLL文件不存在: {opus_dll_path}")
+except Exception as e:
+    logger.error(f"❌ Opus DLL加载失败: {e}")
+
+# 然后再导入opuslib
+try:
+    import opuslib
+    from opuslib.exceptions import OpusError
+    logger.info("✅ OpusLib导入成功")
+except ImportError as e:
+    logger.error(f"❌ OpusLib导入失败: {e}")
+    sys.exit(1)
 
 # 导入协议相关模块
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-import protocol
+try:
+    import protocol
+    logger.info("✅ Protocol模块导入成功")
+except ImportError as e:
+    logger.warning(f"⚠️  Protocol模块导入失败: {e}")
+
+@dataclass
+class AudioConfig:
+    """音频配置类"""
+    sample_rate: int = 16000
+    channels: int = 1
+    format: int = pyaudio.paInt16
+    chunk_size: int = 960  # 60ms @16000Hz
+    buffer_size: int = 50  # 缓冲区帧数
+    min_buffer_frames: int = 10  # 最小缓冲帧数以开始播放
+    queue_warn_threshold: int = 45
+
+@dataclass
+class FrameHeader:
+    """音频帧头结构"""
+    magic1: int = 0xAA
+    magic2: int = 0x55
+    sequence: int = 0
+    data_size: int = 0
+
+class AudioFrameParser:
+    """音频帧解析器"""
+    
+    @staticmethod
+    def parse_frame_header(data: bytes) -> tuple[bool, str, Optional[FrameHeader], Optional[bytes]]:
+        """解析音频帧头"""
+        if len(data) < 6:
+            return False, f"帧长度不足6字节（实际{len(data)}字节）", None, None
+        
+        # 解析帧头
+        magic1, magic2, seq_high, seq_low, size_high, size_low = struct.unpack('BBBBBB', data[:6])
+        
+        # 验证魔数
+        if magic1 != 0xAA or magic2 != 0x55:
+            return False, f"帧头标识错误（0x{magic1:02X}{magic2:02X}）", None, None
+        
+        # 解析序号和数据大小
+        sequence = (seq_high << 8) | seq_low
+        data_size = (size_high << 8) | size_low
+        
+        # 验证总长度
+        if len(data) != 6 + data_size:
+            return False, f"数据长度不匹配（声明{data_size}字节，实际{len(data)-6}字节）", None, None
+        
+        # 提取音频数据
+        opus_data = data[6:6+data_size]
+        header = FrameHeader(magic1, magic2, sequence, data_size)
+        
+        return True, f"帧{sequence}校验通过（Opus数据{data_size}字节）", header, opus_data
+
+class AudioPlayer:
+    """音频播放器"""
+    
+    def __init__(self, config: AudioConfig):
+        self.config = config
+        self.pyaudio = pyaudio.PyAudio()
+        self.audio_stream = None
+        self.pcm_queue = Queue(maxsize=config.buffer_size)
+        self.is_playing = False
+        self.play_thread = None
+        self._init_audio_stream()
+    
+    def _init_audio_stream(self):
+        """初始化音频流"""
+        try:
+            self.audio_stream = self.pyaudio.open(
+                format=self.config.format,
+                channels=self.config.channels,
+                rate=self.config.sample_rate,
+                output=True,
+                frames_per_buffer=self.config.chunk_size
+            )
+            logger.info(f"✅ 音频输出流已打开: {self.config.sample_rate}Hz, {self.config.channels}声道")
+        except Exception as e:
+            logger.error(f"❌ 打开音频输出流失败: {e}")
+            self.audio_stream = None
+    
+    def start_playing(self):
+        """启动播放"""
+        if not self.is_playing and self.audio_stream:
+            self.is_playing = True
+            self.play_thread = threading.Thread(target=self._play_loop, daemon=True)
+            self.play_thread.start()
+            logger.info("✅ 音频播放线程已启动")
+    
+    def stop_playing(self):
+        """停止播放"""
+        self.is_playing = False
+        if self.play_thread and self.play_thread.is_alive():
+            self.play_thread.join(timeout=2.0)
+            logger.info("🔴 播放线程已停止")
+    
+    def add_pcm_data(self, pcm_data: bytes) -> bool:
+        """添加PCM数据到播放队列"""
+        try:
+            # 检查队列状态
+            queue_size = self.pcm_queue.qsize()
+            if queue_size >= self.config.queue_warn_threshold:
+                logger.warning(f"⚠️  队列即将满（当前{queue_size}/{self.config.buffer_size}帧）")
+            
+            # 尝试放入队列
+            try:
+                self.pcm_queue.put(pcm_data, block=False)
+                return True
+            except Full:
+                # 队列满时的处理策略
+                try:
+                    # 等待短时间
+                    self.pcm_queue.put(pcm_data, block=True, timeout=0.01)
+                    logger.warning("⚠️  队列满，等待10ms后入队成功")
+                    return True
+                except Full:
+                    # 丢弃最旧帧
+                    try:
+                        old_data = self.pcm_queue.get_nowait()
+                        self.pcm_queue.put(pcm_data, block=False)
+                        logger.warning(f"⚠️  缓冲区满，丢弃最旧帧（{len(old_data)}字节）")
+                        return True
+                    except:
+                        logger.error("❌ 队列操作失败")
+                        return False
+        except Exception as e:
+            logger.error(f"❌ 添加PCM数据失败: {e}")
+            return False
+    
+    def _play_loop(self):
+        """播放循环"""
+        buffered_frames = 0
+        # 计算每帧的播放时间（960样本 @ 16000Hz = 60ms）
+        frame_duration = 0.06  # 60ms = 0.06秒
+        
+        while self.is_playing:
+            try:
+                # 等待最小缓冲
+                if buffered_frames < self.config.min_buffer_frames:
+                    try:
+                        pcm_data = self.pcm_queue.get(timeout=0.05)
+                        buffered_frames += 1
+                        continue
+                    except Empty:
+                        time.sleep(0.001)
+                        continue
+                
+                # 获取PCM数据
+                try:
+                    pcm_data = self.pcm_queue.get(timeout=0.02)
+                    buffered_frames = max(0, buffered_frames - 1)
+                except Empty:
+                    time.sleep(0.001)
+                    continue
+                
+                # 播放音频
+                if self.audio_stream and self.audio_stream.is_active():
+                    try:
+                        # 记录开始播放时间
+                        start_time = time.time()
+                        
+                        # 验证数据长度
+                        expected_length = self.config.chunk_size * self.config.channels * 2
+                        if len(pcm_data) != expected_length:
+                            logger.error(f"❌ PCM数据长度错误: 期望{expected_length}字节，实际{len(pcm_data)}字节")
+                            continue
+                        
+                        # 播放PCM数据
+                        self.audio_stream.write(pcm_data)
+                        
+                        # 计算实际播放耗时
+                        elapsed = time.time() - start_time
+                        
+                        # 计算需要等待的时间，确保每帧总播放时间为60ms
+                        sleep_time = max(0, frame_duration - elapsed)
+                        
+                        # 等待剩余时间
+                        if sleep_time > 0:
+                            time.sleep(sleep_time)
+                        
+                        # 记录播放信息
+                        logger.debug(f"✅ 播放PCM帧: {len(pcm_data)}字节，耗时{elapsed*1000:.2f}ms，等待{sleep_time*1000:.2f}ms，队列剩余{self.pcm_queue.qsize()}帧")
+                        
+                    except Exception as e:
+                        logger.error(f"❌ 播放音频失败: {e}")
+                
+            except Exception as e:
+                logger.error(f"❌ 播放线程错误: {e}")
+                time.sleep(0.1)
+    
+    def cleanup(self):
+        """清理资源"""
+        self.stop_playing()
+        if self.audio_stream:
+            try:
+                self.audio_stream.stop_stream()
+                self.audio_stream.close()
+            except Exception as e:
+                logger.error(f"❌ 关闭音频流错误: {e}")
+        if self.pyaudio:
+            self.pyaudio.terminate()
+            logger.info("🔴 PyAudio已终止")
+
+class OpusDecoder:
+    """Opus解码器包装类"""
+    
+    def __init__(self, sample_rate: int, channels: int):
+        self.sample_rate = sample_rate
+        self.channels = channels
+        self.decoder = None
+        self.consecutive_error_count = 0
+        self.max_consecutive_errors = 5
+        self.last_error_time = 0
+        self.error_print_interval = 1.0
+        self._init_decoder()
+    
+    def _init_decoder(self):
+        """初始化解码器"""
+        try:
+            self.decoder = opuslib.Decoder(self.sample_rate, self.channels)
+            self.consecutive_error_count = 0
+            logger.info(f"✅ Opus解码器初始化成功: {self.sample_rate}Hz, {self.channels}声道")
+        except Exception as e:
+            logger.error(f"❌ Opus解码器初始化失败: {e}")
+            self.decoder = None
+    
+    def decode(self, opus_data: bytes, frame_size: int) -> Optional[bytes]:
+        """解码Opus数据"""
+        if not self.decoder:
+            logger.error("❌ 解码器未初始化")
+            return None
+        
+        try:
+            pcm_data = self.decoder.decode(opus_data, frame_size)
+            self.consecutive_error_count = 0  # 重置错误计数
+            logger.debug(f"✅ Opus解码成功: {len(opus_data)}→{len(pcm_data)}字节")
+            return pcm_data
+        except OpusError as e:
+            self.consecutive_error_count += 1
+            current_time = time.time()
+            
+            # 控制错误日志打印频率
+            if current_time - self.last_error_time > self.error_print_interval:
+                logger.error(f"❌ Opus解码错误: {e}, 连续错误数: {self.consecutive_error_count}")
+                self.last_error_time = current_time
+            
+            # 连续错误太多时重置解码器
+            if self.consecutive_error_count >= self.max_consecutive_errors:
+                logger.warning("⚠️  连续解码错误，重置解码器")
+                self._init_decoder()
+            
+            return None
+        except Exception as e:
+            logger.error(f"❌ 解码器异常: {e}")
+            return None
 
 class ESPWebSocketServer:
     def __init__(self, host: str = '0.0.0.0', port: int = 8765, use_ssl: bool = True, 
@@ -24,80 +317,46 @@ class ESPWebSocketServer:
         self.key_file = key_file
         self.server = None
         self.active_connections: Set[websockets.WebSocketServerProtocol] = set()
-        self.dialog_session = None  # 将在启动时设置
+        self.dialog_session = None
         
-        # 初始化音频播放相关配置
-        self.pyaudio = pyaudio.PyAudio()
-        self.audio_stream = None
-        # Opus通常使用48000Hz采样率，单声道
-        self.sample_rate = 48000
-        self.format = pyaudio.paInt16
-        self.channels = 1
-        self.chunk_size = 960  # 建议的Opus帧大小（20ms @48kHz）
-        self._init_opus_decoder()
-        self._open_audio_stream()
-    
-    def _init_opus_decoder(self):
-        """初始化Opus解码器"""
-        try:
-            # 创建Opus解码器（单声道，48000Hz采样率）
-            self.opus_decoder = opuslib.Decoder(
-                sample_rate=self.sample_rate,
-                channels=self.channels
-            )
-            print("Opus解码器初始化成功")
-        except Exception as e:
-            print(f"Opus解码器初始化失败: {e}")
-            self.opus_decoder = None
-    
-    def _open_audio_stream(self):
-        """打开音频输出流"""
-        try:
-            self.audio_stream = self.pyaudio.open(
-                format=self.format,
-                channels=self.channels,
-                rate=self.sample_rate,
-                output=True,
-                frames_per_buffer=self.chunk_size
-            )
-            print(f"音频输出流已打开: {self.sample_rate}Hz, 16bit, 单声道")
-        except Exception as e:
-            print(f"打开音频输出流失败: {e}")
-    
+        # 初始化组件
+        self.audio_config = AudioConfig()
+        self.frame_parser = AudioFrameParser()
+        self.opus_decoder = OpusDecoder(self.audio_config.sample_rate, self.audio_config.channels)
+        self.audio_player = AudioPlayer(self.audio_config)
+        
+        # 帧序号跟踪
+        self.last_frame_sequence = -1
+        
+        logger.info("✅ ESP WebSocket服务器初始化完成")
+
     def _create_ssl_context(self):
         """创建SSL上下文"""
         ssl_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         
-        # 检查证书文件是否存在
         if not os.path.exists(self.cert_file):
             raise FileNotFoundError(f"证书文件不存在: {self.cert_file}")
         if not os.path.exists(self.key_file):
             raise FileNotFoundError(f"密钥文件不存在: {self.key_file}")
             
         try:
-            # 加载证书和密钥
             ssl_context.load_cert_chain(certfile=self.cert_file, keyfile=self.key_file)
-            
-            # 对于自签名证书，通常需要放宽验证要求
             ssl_context.check_hostname = False
             ssl_context.verify_mode = ssl.CERT_NONE
-            
             return ssl_context
         except Exception as e:
             raise RuntimeError(f"加载SSL证书失败: {e}")
-    
-    async def start(self, dialog_session = None) -> None:
+
+    async def start(self, dialog_session=None) -> None:
         """启动WebSocket服务器"""
         self.dialog_session = dialog_session
         
-        # 创建服务器配置
         server_kwargs = {
             'ws_handler': self.handle_connection,
             'host': self.host,
             'port': self.port
         }
         
-        # 如果启用SSL，则添加SSL上下文
         if self.use_ssl:
             ssl_context = self._create_ssl_context()
             server_kwargs['ssl'] = ssl_context
@@ -106,142 +365,283 @@ class ESPWebSocketServer:
             protocol = "ws"
         
         self.server = await websockets.serve(**server_kwargs)
-        print(f"ESP WebSocket服务器已启动，监听地址: {protocol}://{self.host}:{self.port}")
+        logger.info(f"✅ ESP WebSocket服务器已启动: {protocol}://{self.host}:{self.port}")
+        
         try:
             await self.server.wait_closed()
         finally:
-            self._cleanup_audio()
-    
+            await self.cleanup()
+
     async def handle_connection(self, websocket: websockets.WebSocketServerProtocol, path: str) -> None:
-        """处理新的WebSocket连接"""
-        # 添加连接到活跃连接集合
+        """处理新连接"""
         self.active_connections.add(websocket)
-        print(f"新的ESP设备已连接: {websocket.remote_address}")
+        client_info = f"{websocket.remote_address[0]}:{websocket.remote_address[1]}"
+        logger.info(f"🔌 新ESP设备连接: {client_info}")
         
         try:
-            # 向ESP发送连接成功消息
-            await websocket.send('{"status": "connected", "message": "成功连接到服务器"}')
+            # 发送连接确认
+            await websocket.send(json.dumps({
+                "status": "connected", 
+                "message": "成功连接到服务器",
+                "timestamp": time.time()
+            }))
             
-            # 处理来自ESP的消息
+            # 处理消息
             async for message in websocket:
                 await self.handle_message(websocket, message)
+                
         except websockets.ConnectionClosed as e:
-            print(f"ESP设备断开连接: {websocket.remote_address}, 原因: {e}")
+            logger.info(f"🔌 ESP设备断开连接: {client_info}, 原因: {e}")
         except Exception as e:
-            print(f"处理ESP连接时出错: {e}")
+            logger.error(f"❌ 处理连接错误: {e}")
         finally:
-            # 从活跃连接集合中移除
-            self.active_connections.remove(websocket)
-    
-    async def handle_message(self, websocket: websockets.WebSocketServerProtocol, message: str) -> None:
-        """处理来自ESP的消息"""
+            self.active_connections.discard(websocket)
+            self.last_frame_sequence = -1
+
+    async def handle_message(self, websocket: websockets.WebSocketServerProtocol, message) -> None:
+        """处理消息"""
         try:
-            # 处理二进制音频数据（Opus编码）
             if isinstance(message, bytes):
-                # 检查解码器是否就绪
-                if not self.opus_decoder or not self.audio_stream:
-                    print("音频解码器或输出流未就绪，无法处理音频数据")
-                    return
-                    
-                try:
-                    # 解码Opus数据为PCM
-                    pcm_data = self.opus_decoder.decode(message, self.chunk_size * 2)  # 乘以2是因为16bit采样
-                    
-                    # 播放解码后的PCM数据
-                    if self.audio_stream and self.audio_stream.is_active():
-                        self.audio_stream.write(pcm_data)
-                    
-                    # 如果需要同时转发给大语言模型，保留以下代码
-                    if self.dialog_session and hasattr(self.dialog_session, 'client'):
-                        await self.dialog_session.client.task_request(pcm_data)
-                        
-                except Exception as e:
-                    print(f"处理音频数据时出错: {e}")
-                return
-            
-            # 处理文本消息（保持不变）
-            print(f"收到来自ESP的消息: {message}")
-            
-            # 尝试解析JSON消息
-            try:
-                msg_data = json.loads(message)
-                
-                # 如果是设备信息消息，不需要转发给语言模型
-                if isinstance(msg_data, dict) and msg_data.get('type') == 'device_info':
-                    print(f"收到设备信息，MAC地址: {msg_data.get('mac')}")
-                    await websocket.send('{"status": "received", "message": "设备信息已接收"}')
-                    return
-                
-                # 处理wakeup消息，尝试重新连接大模型
-                if isinstance(msg_data, dict) and msg_data.get('type') == 'wakeup':
-                    print(f"收到唤醒消息，尝试重新连接大模型...")
-                    if self.dialog_session and hasattr(self.dialog_session, 'client'):
-                        try:
-                            # 先关闭现有连接（如果存在）
-                            if hasattr(self.dialog_session.client, 'close'):
-                                await self.dialog_session.client.close()
-                            # 重新连接
-                            await self.dialog_session.client.connect()
-                            # 确保restart_receive_loop方法存在并调用它
-                            if hasattr(self.dialog_session, 'restart_receive_loop'):
-                                await self.dialog_session.restart_receive_loop()
-                            else:
-                                # 如果方法不存在，直接重新发送say_hello并重启接收循环
-                                await self.dialog_session.client.say_hello()
-                                if hasattr(self.dialog_session, '_receive_loop_task') and not self.dialog_session._receive_loop_task.done():
-                                    self.dialog_session._receive_loop_task.cancel()
-                                self.dialog_session._receive_loop_task = asyncio.create_task(self.dialog_session.receive_loop())
-                                # 重置会话状态
-                                self.dialog_session.is_session_finished = False
-                                self.dialog_session.is_user_querying = False
-                                self.dialog_session.is_sending_chat_tts_text = False
-                            print("大模型重新连接成功")
-                            await websocket.send('{"status": "success", "message": "大模型重新连接成功"}')
-                        except Exception as e:
-                            print(f"大模型重新连接失败: {e}")
-                            await websocket.send('{"status": "error", "message": "大模型重新连接失败"}')
-                    return
-            except json.JSONDecodeError:
-                # 如果不是有效的JSON，继续处理
-                pass
-                
-            # 如果是文本消息，可以将其转发给语言模型
-            if self.dialog_session and hasattr(self.dialog_session, 'client') and hasattr(self.dialog_session.client, 'chat_text_query'):
-                await self.dialog_session.client.chat_text_query(message)
-                
-                # 向ESP发送确认消息
-                await websocket.send('{"status": "received", "message": "消息已转发给语言模型"}')
+                await self._handle_audio_data(websocket, message)
+            else:
+                await self._handle_text_message(websocket, message)
         except Exception as e:
-            print(f"处理ESP消息时出错: {e}")
-            await websocket.send('{"status": "error", "message": "处理消息时出错"}')
-    
-    async def broadcast_message(self, message: str) -> None:
-        """向所有连接的ESP设备广播消息"""
-        if not self.active_connections:
+            logger.error(f"❌ 处理消息错误: {e}")
+            await self._send_error_response(websocket, "处理消息时出错")
+
+    async def _handle_audio_data(self, websocket: websockets.WebSocketServerProtocol, data: bytes) -> None:
+        """处理音频数据"""
+        # 解析帧头
+        is_valid, msg, header, opus_data = self.frame_parser.parse_frame_header(data)
+        if not is_valid:
+            logger.warning(f"❌ 帧校验失败: {msg}")
             return
         
-        # 创建所有发送任务
-        tasks = [connection.send(message) for connection in self.active_connections]
+        logger.debug(f"✅ 接收音频帧: {msg}，原始数据总长度{len(data)}字节")
         
-        # 等待所有任务完成
-        await asyncio.gather(*tasks, return_exceptions=True)
-    
+        # 检查帧序号连续性
+        if self.last_frame_sequence != -1 and header.sequence != (self.last_frame_sequence + 1) % 65536:
+            logger.warning(f"⚠️  帧序号不连续（上一帧{self.last_frame_sequence}，当前帧{header.sequence}）")
+        self.last_frame_sequence = header.sequence
+        
+        # 解码音频
+        pcm_data = self.opus_decoder.decode(opus_data, self.audio_config.chunk_size)
+        if pcm_data is None:
+            return
+        
+        # 添加到播放队列
+        if self.audio_player.add_pcm_data(pcm_data):
+            # 启动播放（如果还没开始）
+            if not self.audio_player.is_playing:
+                self.audio_player.start_playing()
+            
+            # 转发给对话会话
+            if self.dialog_session and hasattr(self.dialog_session, 'client'):
+                try:
+                    await self.dialog_session.client.task_request(pcm_data)
+                except Exception as e:
+                    logger.error(f"❌ 转发音频数据到对话会话失败: {e}")
+
+    async def _handle_text_message(self, websocket: websockets.WebSocketServerProtocol, message: str) -> None:
+        """处理文本消息"""
+        logger.info(f"📩 收到文本消息: {message}")
+        
+        try:
+            msg_data = json.loads(message)
+            msg_type = msg_data.get('type')
+            
+            if msg_type == 'device_info':
+                await self._handle_device_info(websocket, msg_data)
+            elif msg_type == 'wakeup':
+                await self._handle_wakeup(websocket)
+            elif msg_type == 'ping':
+                await self._handle_ping(websocket)
+            else:
+                await self._handle_chat_message(websocket, message)
+                
+        except json.JSONDecodeError:
+            # 纯文本消息，直接转发给聊天
+            await self._handle_chat_message(websocket, message)
+
+    async def _handle_device_info(self, websocket: websockets.WebSocketServerProtocol, msg_data: dict) -> None:
+        """处理设备信息"""
+        mac = msg_data.get('mac', 'Unknown')
+        device_type = msg_data.get('device_type', 'ESP32')
+        firmware_version = msg_data.get('firmware_version', 'Unknown')
+        
+        logger.info(f"📱 设备信息: MAC={mac}, 类型={device_type}, 固件版本={firmware_version}")
+        
+        response = {
+            "status": "received", 
+            "message": "设备信息已接收",
+            "server_time": time.time()
+        }
+        await websocket.send(json.dumps(response))
+
+    async def _handle_wakeup(self, websocket: websockets.WebSocketServerProtocol) -> None:
+        """处理唤醒指令"""
+        logger.info("🔔 收到唤醒指令，重连大模型...")
+        
+        if not self.dialog_session or not hasattr(self.dialog_session, 'client'):
+            await self._send_error_response(websocket, "对话会话未初始化")
+            return
+        
+        try:
+            # 关闭现有连接
+            if hasattr(self.dialog_session.client, 'close'):
+                await self.dialog_session.client.close()
+            
+            # 重新连接
+            await self.dialog_session.client.connect()
+            
+            # 重启接收循环
+            if hasattr(self.dialog_session, 'restart_receive_loop'):
+                await self.dialog_session.restart_receive_loop()
+            else:
+                # 备用重启方法
+                await self.dialog_session.client.say_hello()
+                if hasattr(self.dialog_session, '_receive_loop_task') and not self.dialog_session._receive_loop_task.done():
+                    self.dialog_session._receive_loop_task.cancel()
+                self.dialog_session._receive_loop_task = asyncio.create_task(self.dialog_session.receive_loop())
+            
+            # 重置状态
+            self.dialog_session.is_session_finished = False
+            self.dialog_session.is_user_querying = False
+            self.dialog_session.is_sending_chat_tts_text = False
+            
+            logger.info("✅ 大模型重连成功")
+            await websocket.send(json.dumps({"status": "success", "message": "大模型重连成功"}))
+            
+        except Exception as e:
+            logger.error(f"❌ 大模型重连失败: {e}")
+            await self._send_error_response(websocket, "大模型重连失败")
+
+    async def _handle_ping(self, websocket: websockets.WebSocketServerProtocol) -> None:
+        """处理心跳包"""
+        await websocket.send(json.dumps({
+            "type": "pong", 
+            "timestamp": time.time()
+        }))
+
+    async def _handle_chat_message(self, websocket: websockets.WebSocketServerProtocol, message: str) -> None:
+        """处理聊天消息"""
+        if self.dialog_session and hasattr(self.dialog_session, 'client') and hasattr(self.dialog_session.client, 'chat_text_query'):
+            try:
+                await self.dialog_session.client.chat_text_query(message)
+                await websocket.send(json.dumps({"status": "received", "message": "消息已转发"}))
+            except Exception as e:
+                logger.error(f"❌ 转发聊天消息失败: {e}")
+                await self._send_error_response(websocket, "转发消息失败")
+        else:
+            await self._send_error_response(websocket, "对话会话未就绪")
+
+    async def _send_error_response(self, websocket: websockets.WebSocketServerProtocol, message: str) -> None:
+        """发送错误响应"""
+        try:
+            await websocket.send(json.dumps({
+                "status": "error", 
+                "message": message,
+                "timestamp": time.time()
+            }))
+        except Exception as e:
+            logger.error(f"❌ 发送错误响应失败: {e}")
+
+    async def broadcast_message(self, message: str) -> None:
+        """广播消息到所有连接的客户端"""
+        if not self.active_connections:
+            logger.warning("⚠️  没有活跃连接，无法广播消息")
+            return
+        
+        logger.info(f"📢 广播消息到{len(self.active_connections)}个客户端")
+        tasks = []
+        for conn in self.active_connections.copy():  # 复制集合避免并发修改
+            tasks.append(self._safe_send(conn, message))
+        
+        results = await asyncio.gather(*tasks, return_exceptions=True)
+        failed_count = sum(1 for r in results if isinstance(r, Exception))
+        if failed_count > 0:
+            logger.warning(f"⚠️  {failed_count}个客户端消息发送失败")
+
+    async def _safe_send(self, websocket: websockets.WebSocketServerProtocol, message: str) -> None:
+        """安全发送消息"""
+        try:
+            await websocket.send(message)
+        except websockets.ConnectionClosed:
+            self.active_connections.discard(websocket)
+        except Exception as e:
+            logger.error(f"❌ 发送消息到 {websocket.remote_address} 失败: {e}")
+            self.active_connections.discard(websocket)
+
     async def stop(self) -> None:
-        """停止WebSocket服务器"""
+        """停止服务器"""
         if self.server:
-            print("正在关闭ESP WebSocket服务器...")
+            logger.info("🔴 关闭服务器...")
             self.server.close()
             await self.server.wait_closed()
-            print("ESP WebSocket服务器已关闭")
-            self._cleanup_audio()
+            logger.info("🔴 服务器已关闭")
+        await self.cleanup()
+
+    async def cleanup(self) -> None:
+        """清理资源"""
+        logger.info("🔴 清理服务器资源...")
+        
+        # 关闭所有活跃连接
+        if self.active_connections:
+            close_tasks = []
+            for conn in self.active_connections.copy():
+                close_tasks.append(self._safe_close_connection(conn))
+            await asyncio.gather(*close_tasks, return_exceptions=True)
+        
+        # 清理音频相关资源
+        if hasattr(self, 'audio_player'):
+            self.audio_player.cleanup()
+        
+        logger.info("🔴 服务器资源清理完成")
+
+    async def _safe_close_connection(self, websocket: websockets.WebSocketServerProtocol) -> None:
+        """安全关闭连接"""
+        try:
+            await websocket.close()
+        except Exception as e:
+            logger.error(f"❌ 关闭连接失败: {e}")
+
+    def get_server_status(self) -> dict:
+        """获取服务器状态"""
+        return {
+            "server_running": self.server is not None,
+            "active_connections": len(self.active_connections),
+            "audio_playing": self.audio_player.is_playing if self.audio_player else False,
+            "queue_size": self.audio_player.pcm_queue.qsize() if self.audio_player else 0,
+            "last_frame_sequence": self.last_frame_sequence,
+            "opus_consecutive_errors": self.opus_decoder.consecutive_error_count if self.opus_decoder else 0
+        }
+
+# 测试和示例用法
+async def main():
+    """主函数示例"""
+    # 创建服务器实例
+    server = ESPWebSocketServer(
+        host='0.0.0.0',
+        port=8765,
+        use_ssl=False  # 测试时使用非SSL
+    )
     
-    def _cleanup_audio(self):
-        """清理音频资源"""
-        if self.audio_stream:
-            try:
-                self.audio_stream.stop_stream()
-                self.audio_stream.close()
-            except Exception as e:
-                print(f"关闭音频流时出错: {e}")
-        if self.pyaudio:
-            self.pyaudio.terminate()
+    try:
+        # 启动服务器
+        logger.info("🚀 启动ESP WebSocket音频服务器...")
+        await server.start()
+    except KeyboardInterrupt:
+        logger.info("📥 收到中断信号")
+    except Exception as e:
+        logger.error(f"❌ 服务器异常: {e}")
+    finally:
+        # 确保资源清理
+        await server.stop()
+
+if __name__ == "__main__":
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        logger.info("👋 程序退出")
+    except Exception as e:
+        logger.error(f"❌ 程序异常退出: {e}")

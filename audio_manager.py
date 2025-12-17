@@ -619,7 +619,7 @@ class DialogSession:
             await asyncio.sleep(0.1)
             await self.client.close()
             print(f"dialog request logid: {self.client.logid}, chat mod: {self.mod}")
-            save_output_to_file(self.audio_buffer, "output.pcm")
+            # save_output_to_file(self.audio_buffer, "output.pcm")
         except Exception as e:
             print(f"会话错误: {e}")
         finally:

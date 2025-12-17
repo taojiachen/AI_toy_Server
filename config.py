@@ -48,7 +48,7 @@ start_session_req = {
 }
 
 input_audio_config = {
-    "chunk": 1024,
+    "chunk": 1920,
     "format": "pcm",
     "channels": 1,
     "sample_rate": 16000,

@@ -1,0 +1,27 @@
+2025-12-17 22:11:42,114 - INFO - server listening on 0.0.0.0:8765
+2025-12-17 22:12:14,744 - INFO - connection open
+2025-12-17 22:17:09,173 - INFO - server listening on 0.0.0.0:8765
+2025-12-17 22:17:17,406 - INFO - connection open
+2025-12-17 22:34:58,661 - INFO - server listening on 0.0.0.0:8765
+2025-12-17 22:35:12,039 - INFO - connection open
+2025-12-17 22:37:25,569 - INFO - server listening on 0.0.0.0:8765
+2025-12-17 22:54:12,143 - INFO - server listening on 0.0.0.0:8765
+2025-12-17 22:54:31,010 - INFO - connection open
+2025-12-17 23:06:10,373 - INFO - [OK] Opus DLL加载成功: C:\Users\27103\Desktop\graduation_project\AI_toy_server\opus.dll
+2025-12-17 23:06:10,381 - INFO - [OK] OpusLib导入成功
+2025-12-17 23:06:10,381 - INFO - [OK] Protocol模块导入成功
+2025-12-17 23:06:10,899 - INFO - [OK] Opus解码器初始化成功: 16000Hz, 1声道
+2025-12-17 23:06:10,900 - INFO - [OK] WAV文件初始化成功: decoded_audio.wav
+2025-12-17 23:06:11,315 - INFO - [OK] 音频输出流已打开: 16000Hz, 1声道
+2025-12-17 23:06:11,315 - INFO - [OK] ESP WebSocket服务器初始化完成
+2025-12-17 23:06:11,327 - INFO - server listening on 0.0.0.0:8765
+2025-12-17 23:06:11,327 - INFO - [OK] ESP WebSocket服务器已启动: wss://0.0.0.0:8765
+2025-12-17 23:06:36,499 - INFO - connection open
+2025-12-17 23:06:36,500 - INFO - [CONNECT] 新ESP设备连接: 192.168.92.76:52277
+2025-12-17 23:06:36,532 - INFO - [RECV] 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1765983997}
+2025-12-17 23:06:36,532 - INFO - [DEVICE] 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-17 23:06:46,299 - INFO - [RECV] 收到文本消息: {"type":"wakeup"}
+2025-12-17 23:06:46,299 - INFO - [WAKEUP] 收到唤醒指令，重连大模型...
+2025-12-17 23:06:46,880 - INFO - [OK] 大模型重连成功
+2025-12-17 23:06:46,881 - INFO - [OK] WAV文件头已写入: decoded_audio.wav
+2025-12-17 23:06:46,882 - INFO - [OK] 音频播放线程已启动
