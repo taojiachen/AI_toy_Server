@@ -22,7 +22,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('esp_audio_server.log'),
+        logging.FileHandler('esp_audio_server.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
@@ -323,7 +323,7 @@ class ESPWebSocketServer:
         self.audio_config = AudioConfig()
         self.frame_parser = AudioFrameParser()
         self.opus_decoder = OpusDecoder(self.audio_config.sample_rate, self.audio_config.channels)
-        self.audio_player = AudioPlayer(self.audio_config)
+        # self.audio_player = AudioPlayer(self.audio_config)  # 播放从ESP接收的音频，用于测试
         
         # 帧序号跟踪
         self.last_frame_sequence = -1
@@ -429,11 +429,11 @@ class ESPWebSocketServer:
         if pcm_data is None:
             return
         
-        # 添加到播放队列
-        if self.audio_player.add_pcm_data(pcm_data):
-            # 启动播放（如果还没开始）
-            if not self.audio_player.is_playing:
-                self.audio_player.start_playing()
+        # # 添加到播放队列
+        # if self.audio_player.add_pcm_data(pcm_data):
+        #     # 启动播放（如果还没开始）
+        #     if not self.audio_player.is_playing:
+        #         self.audio_player.start_playing()  # 播放从ESP接收的音频，用于测试
             
             # 转发给对话会话
             if self.dialog_session and hasattr(self.dialog_session, 'client'):
