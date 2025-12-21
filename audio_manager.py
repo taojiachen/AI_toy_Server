@@ -7,12 +7,13 @@ import threading
 import time
 import uuid
 import wave
-import json  # 添加json导入
+import json
 from dataclasses import dataclass
 from typing import Optional, Dict, Any
 
 import pyaudio
 
+# 注意：需确保config.py和realtime_dialog_client.py文件存在且可导入
 import config
 from realtime_dialog_client import RealtimeDialogClient
 
@@ -39,7 +40,6 @@ class AudioDeviceManager:
 
     def open_input_stream(self) -> pyaudio.Stream:
         """打开音频输入流"""
-        # p = pyaudio.PyAudio()
         self.input_stream = self.pyaudio.open(
             format=self.input_config.bit_size,
             channels=self.input_config.channels,
@@ -60,16 +60,17 @@ class AudioDeviceManager:
         )
         return self.output_stream
 
-    def cleanup(self) -> None:
-        """清理音频设备资源"""
-        for stream in [self.input_stream, self.output_stream]:
-            if stream:
-                stream.stop_stream()
-                stream.close()
+    def cleanup(self):
+        """清理音频资源"""
+        if self.input_stream:
+            self.input_stream.stop_stream()
+            self.input_stream.close()
+        if self.output_stream:
+            self.output_stream.stop_stream()
+            self.output_stream.close()
         self.pyaudio.terminate()
 
 
-# 在DialogSession类的__init__方法中添加esp_server属性
 class DialogSession:
     """对话会话管理类"""
     is_audio_file_input: bool
@@ -80,9 +81,9 @@ class DialogSession:
         self.audio_file_path = audio_file_path
         self.recv_timeout = recv_timeout
         self.is_audio_file_input = self.audio_file_path != ""
-        self.use_microphone = use_microphone  # 新增参数，标识是否使用电脑麦克风
+        self.use_microphone = use_microphone  # 标识是否使用电脑麦克风
         
-        # 无论在什么模式下都初始化say_hello_over_event
+        # 初始化say_hello_over_event
         self.say_hello_over_event = asyncio.Event()
         
         if self.is_audio_file_input:
@@ -108,7 +109,12 @@ class DialogSession:
         self.is_user_querying = False
         self.is_sending_chat_tts_text = False
         self.audio_buffer = b''
-        self.esp_server = None  # 添加ESP服务器引用属性
+        self.esp_server = None  # ESP服务器引用属性
+
+        # OGG文件处理属性
+        self.ogg_file_path = f"output_{self.session_id}.opus"
+        self.ogg_file = open(self.ogg_file_path, 'wb')
+        self.is_ogg_file_open = True
 
         signal.signal(signal.SIGINT, self._keyboard_signal)
         self.audio_queue = queue.Queue()
@@ -120,11 +126,11 @@ class DialogSession:
             # 初始化音频队列和输出流
             self.output_stream = self.audio_device.open_output_stream()
             # 启动播放线程
-            self.is_recording = True
-            self.is_playing = True
-            self.player_thread = threading.Thread(target=self._audio_player_thread)
-            self.player_thread.daemon = True
-            self.player_thread.start()
+            # self.is_recording = True
+            # self.is_playing = True
+            # self.player_thread = threading.Thread(target=self._audio_player_thread)
+            # self.player_thread.daemon = True
+            # self.player_thread.start()
 
     def _audio_player_thread(self):
         """音频播放线程"""
@@ -159,6 +165,11 @@ class DialogSession:
                 self.audio_queue.put(audio_data)
             self.audio_buffer += audio_data
             
+            # 保存OGG数据到文件
+            if self.is_ogg_file_open:
+                self.ogg_file.write(audio_data)
+                self.ogg_file.flush()  # 确保数据立即写入文件
+            
             # 将音频数据转发给单片机
             if not self.is_audio_file_input and self.esp_server and hasattr(self.esp_server, 'active_connections'):
                 # 先将音频数据放入待处理队列
@@ -184,7 +195,7 @@ class DialogSession:
                 self.is_user_querying = False
     
             if event == 350 and payload_msg.get("tts_type") in ["chat_tts_text", "external_rag"]:
-                # 修改：无论is_sending_chat_tts_text状态如何，都在tts_type匹配时重置标志
+                # 无论is_sending_chat_tts_text状态如何，都在tts_type匹配时重置标志
                 while not self.audio_queue.empty():
                     try:
                         self.audio_queue.get_nowait()
@@ -202,138 +213,74 @@ class DialogSession:
             print(f"服务器错误: {response['payload_msg']}")
             raise Exception("服务器错误")
         
-    # 在文件顶部导入所需库
-    import io
-    from pydub import AudioSegment
-    
-    # 修改forward_audio_to_esp方法
     async def forward_audio_to_esp(self, audio_data):
-        """将音频数据分块转发给连接的ESP设备，确保格式为24000Hz, 16bit, 单声道"""
+        """将原始音频数据直接转发给连接的ESP设备，不做任何格式转换"""
         if not self.esp_server or not self.esp_server.active_connections:
             return
         
         try:
-            # 转换音频格式
-            converted_audio = self.convert_audio_format(audio_data)
+            # 直接使用原始音频数据，不做任何转换
+            raw_audio = audio_data
             
-            # 发送音频开始通知
-            start_notification = {
-                "type": "audio_start",
-                "timestamp": int(time.time()),
-                "message": "开始接收音频数据"
-            }
-            start_json = json.dumps(start_notification)
-            await asyncio.gather(
-                *[conn.send(start_json) for conn in self.esp_server.active_connections],
-                return_exceptions=True
-            )
-            print("已发送音频开始通知")
+            # 发送音频开始通知（可根据单片机需求删除）
+            # start_notification = {
+            #     "type": "audio_start",
+            #     "timestamp": int(time.time()),
+            #     "message": "开始接收原始音频数据"
+            # }
+            # start_json = json.dumps(start_notification)
+            # await asyncio.gather(
+            #     *[conn.send(start_json) for conn in self.esp_server.active_connections],
+            #     return_exceptions=True
+            # )
+            # print("已发送音频开始通知到单片机")
             
-            # 原来的音频信息头和分块发送代码不变
+            # 发送音频信息头（可根据单片机需求删除）
             audio_message = {
                 "type": "audio_data",
-                "format": "pcm",
-                "sample_rate": 24000,
-                "channels": 1,
-                "bit_depth": 16,
+                "format": "raw",  # 标记为原始未处理数据
                 "chunk_size": 960,
-                "total_size": len(converted_audio)
+                "total_size": len(raw_audio)
             }
-            
-            # 先发送音频信息头
             header_json = json.dumps(audio_message)
             await asyncio.gather(
                 *[conn.send(header_json) for conn in self.esp_server.active_connections],
                 return_exceptions=True
             )
             
-            # 设置分块大小和延迟时间
-            chunk_size = 960
-            delay_time = 0.01  # 20毫秒，对应960字节在24000Hz/16bit/单声道的播放时间
+            # 分块发送原始音频数据
+            chunk_size = 960  # 可根据单片机接收缓冲区大小调整
+            delay_time = 0.01  # 发送延迟，避免单片机缓冲区溢出（可根据实际情况调整）
             
-            # 分块发送音频数据
             total_sent = 0
-            total_chunks = (len(converted_audio) + chunk_size - 1) // chunk_size  # 向上取整计算总块数
-            
-            for i in range(0, len(converted_audio), chunk_size):
-                chunk = converted_audio[i:i+chunk_size]
+            for i in range(0, len(raw_audio), chunk_size):
+                chunk = raw_audio[i:i+chunk_size]
                 
-                # 发送当前块
+                # 直接发送原始数据块给单片机
                 await asyncio.gather(
                     *[conn.send(chunk) for conn in self.esp_server.active_connections],
                     return_exceptions=True
                 )
                 
                 total_sent += len(chunk)
-                print(f"已发送音频块 {i//chunk_size + 1}/{total_chunks}, 大小: {len(chunk)} 字节, 累计: {total_sent}/{len(converted_audio)} 字节")
-                
-                # 如果不是最后一块，添加延迟
-                if i + chunk_size < len(converted_audio):
-                    await asyncio.sleep(delay_time)
-            print(f"已将所有 {len(converted_audio)} 字节转换后的音频数据分块转发给 {len(self.esp_server.active_connections)} 个ESP设备")
+                await asyncio.sleep(delay_time)
             
-            # 发送音频结束通知
-            end_notification = {
-                "type": "audio_end",
-                "timestamp": int(time.time()),
-                "message": "音频数据传输结束",
-                "total_size": len(converted_audio),
-                "total_chunks": total_chunks
-            }
-            end_json = json.dumps(end_notification)
-            await asyncio.gather(
-                *[conn.send(end_json) for conn in self.esp_server.active_connections],
-                return_exceptions=True
-            )
-            print("已发送音频结束通知")
+            # 发送音频结束通知（可根据单片机需求删除）
+            # end_notification = {
+            #     "type": "audio_end",
+            #     "timestamp": int(time.time()),
+            #     "message": "原始音频数据接收完成",
+            #     "total_sent": total_sent
+            # }
+            # end_json = json.dumps(end_notification)
+            # await asyncio.gather(
+            #     *[conn.send(end_json) for conn in self.esp_server.active_connections],
+            #     return_exceptions=True
+            # )
+            # print(f"已发送音频结束通知，总发送原始音频字节数: {total_sent}")
+            
         except Exception as e:
-            print(f"转发音频数据给ESP设备时出错: {e}")
-
-    # 添加音频转换方法
-    def convert_audio_format(self, audio_data: bytes) -> bytes:
-        """将32位浮点格式音频转换为24000Hz, 16bit, 单声道格式"""
-        try:
-            import numpy as np
-            
-            # 1. 将bytes数据转换为numpy数组（假设输入是32位浮点格式）
-            float_data = np.frombuffer(audio_data, dtype=np.float32)
-            
-            # 2. 归一化处理并转换为16位整数
-            # 浮点PCM通常在-1.0到1.0之间，需要缩放到-32768到32767
-            int_data = (float_data * 32767).astype(np.int16)
-            
-            # 3. 转换为bytes返回
-            return int_data.tobytes()
-        except Exception as e:
-            print(f"音频格式转换出错: {e}")
-            # 尝试备选方案：使用pydub处理
-            try:
-                # 尝试以32位浮点格式加载
-                audio = AudioSegment.from_raw(
-                    io.BytesIO(audio_data),
-                    sample_width=4,  # 32位浮点 = 4字节
-                    frame_rate=24000,
-                    channels=1
-                )
-                
-                # 转换为16位整数格式
-                converted = audio.set_frame_rate(24000).set_channels(1).set_sample_width(2)
-                
-                buffer = io.BytesIO()
-                converted.export(buffer, format="raw")
-                return buffer.getvalue()
-            except Exception as backup_e:
-                print(f"备选转换方案也失败: {backup_e}")
-                # 如果所有转换都失败，尝试直接缩放
-                try:
-                    import numpy as np
-                    # 作为最后的尝试，直接处理字节数据
-                    data = np.frombuffer(audio_data, dtype=np.uint8)
-                    # 简单的缩放处理
-                    scaled = (data / 255 * 65535 - 32768).astype(np.int16)
-                    return scaled.tobytes()
-                except:
-                    return audio_data  # 所有尝试都失败，返回原始数据
+            print(f"转发原始音频到ESP单片机时出错: {e}")
 
     async def restart_receive_loop(self):
         """重启接收循环，用于esp_websocket_server.py调用"""
@@ -389,40 +336,11 @@ class DialogSession:
             try:
                 self.audio_queue.get_nowait()
             except queue.Empty:
-                break
+                continue
         
-        # 6. 确保播放线程仍在运行
-        if not self.is_playing:
-            self.is_playing = True
-            self.player_thread = threading.Thread(target=self._audio_player_thread)
-            self.player_thread.daemon = True
-            self.player_thread.start()
-            print("音频播放线程已重启")
-        
-        # 7. 创建新的接收循环任务
+        # 6. 重启接收循环
         self._receive_loop_task = asyncio.create_task(self.receive_loop())
         print("接收循环已重启")
-
-    async def trigger_chat_tts_text(self):
-        """概率触发发送ChatTTSText请求"""
-        print("hit ChatTTSText event, start sending...")
-        await self.client.chat_tts_text(
-            is_user_querying=self.is_user_querying,
-            start=True,
-            end=False,
-            content="这是查询到外部数据之前的安抚话术。",
-        )
-        await self.client.chat_tts_text(
-            is_user_querying=self.is_user_querying,
-            start=False,
-            end=True,
-            content="",
-        )
-
-    async def trigger_chat_rag_text(self):
-        await asyncio.sleep(5) # 模拟查询外部RAG的耗时，这里为了不影响GTA安抚话术的播报，直接sleep 5秒
-        print("hit ChatRAGText event, start sending...")
-        await self.client.chat_rag_text(self.is_user_querying, external_rag='[{"title":"北京天气","content":"今天北京整体以晴到多云为主，但西部和北部地带可能会出现分散性雷阵雨，特别是午后至傍晚时段需注意突发降雨。\n💨 风况与湿度\n风力较弱，一般为 2–3 级南风或西南风\n白天湿度较高，早晚略凉爽"}]')
 
     def _keyboard_signal(self, sig, frame):
         print(f"receive keyboard Ctrl+C")
@@ -432,12 +350,18 @@ class DialogSession:
         self.is_recording = False
         self.is_playing = False
         self.is_running = False
+        
+        # 关闭OGG文件
+        if hasattr(self, 'is_ogg_file_open') and self.is_ogg_file_open:
+            self.ogg_file.close()
+            self.is_ogg_file_open = False
+            print(f"OGG音频文件已保存到: {self.ogg_file_path}")
 
     async def receive_loop(self):
         try:
             while True:
                 response = await self.client.receive_server_response()
-                await self.handle_server_response(response)  # 添加await关键字
+                await self.handle_server_response(response)
                 if 'event' in response and (response['event'] == 152 or response['event'] == 153):
                     print(f"receive session finished event: {response['event']}")
                     self.is_session_finished = True
@@ -495,45 +419,66 @@ class DialogSession:
                     print(f"Main loop error: {e}")
                     break
         finally:
-            print("exit text input")
+            # 关闭OGG文件
+            if hasattr(self, 'is_ogg_file_open') and self.is_ogg_file_open:
+                self.ogg_file.close()
+                self.is_ogg_file_open = False
+                print(f"OGG音频文件已保存到: {self.ogg_file_path}")
 
-    def input_listener(self, input_queue: queue.Queue) -> None:
-        """在单独线程中监听标准输入"""
-        print("Start listening for input")
+    def input_listener(self, input_queue):
+        """监听文本输入"""
         try:
             while True:
-                # 读取标准输入（阻塞操作）
-                line = sys.stdin.readline()
-                if not line:
-                    # 输入流关闭
-                    input_queue.put(None)
-                    break
-                input_str = line.strip()
-                input_queue.put(input_str)
-        except Exception as e:
-            print(f"Input listener error: {e}")
+                # 读取输入（这会阻塞线程）
+                user_input = input()
+                # 将输入放入队列
+                input_queue.put(user_input)
+        except EOFError:
+            # 输入流关闭
             input_queue.put(None)
 
-    async def process_audio_file_input(self, audio_file_path: str) -> None:
-        # 读取WAV文件
-        with wave.open(audio_file_path, 'rb') as wf:
-            framerate = wf.getframerate()  # 采样率（如16000Hz）
-            # 时长 = chunkSize（帧数） ÷ 采样率（帧/秒）
-            sleep_seconds = 0.02
-            chunk_size = framerate * sleep_seconds
-            print(f"开始处理音频文件: {audio_file_path}")
+    async def trigger_chat_tts_text(self):
+        """触发chat_tts_text事件"""
+        # 这里可以添加触发逻辑
+        pass
 
-            # 分块读取并发送音频数据
-            while True:
-                audio_data = wf.readframes(int(chunk_size))
-                if not audio_data:
-                    break  # 文件读取完毕
+    async def trigger_chat_rag_text(self):
+        """触发chat_rag_text事件"""
+        # 这里可以添加触发逻辑
+        pass
 
-                await self.client.task_request(audio_data)
-                # sleep与chunk对应的音频时长一致，模拟实时输入
-                await asyncio.sleep(sleep_seconds)
+    async def process_audio_file_input(self, audio_file_path: str):
+        """处理音频文件输入"""
+        if not audio_file_path:
+            print("音频文件路径不能为空")
+            return
 
-            print(f"音频文件处理完成，等待服务器响应...")
+        # 打开音频文件
+        try:
+            with wave.open(audio_file_path, 'rb') as wf:
+                # 获取音频参数
+                channels = wf.getnchannels()
+                sample_width = wf.getsampwidth()
+                sample_rate = wf.getframerate()
+                num_frames = wf.getnframes()
+
+                print(f"音频文件信息：通道数={channels}, 采样宽度={sample_width}, 采样率={sample_rate}, 总帧数={num_frames}")
+
+                # 发送Hello消息
+                await self.client.say_hello()
+                await self.say_hello_over_event.wait()
+
+                # 发送音频数据
+                chunk_size = config.input_audio_config["chunk"]
+                data = wf.readframes(chunk_size)
+                while data:
+                    await self.client.task_request(data)
+                    await asyncio.sleep(0.01)  # 控制发送速度
+                    data = wf.readframes(chunk_size)
+
+                print(f"音频文件处理完成，等待服务器响应...")
+        except Exception as e:
+            print(f"处理音频文件时出错: {e}")
 
     async def process_silence_audio(self) -> None:
         """发送静音音频"""
@@ -559,7 +504,6 @@ class DialogSession:
             except Exception as e:
                 print(f"读取麦克风数据出错: {e}")
                 await asyncio.sleep(0.1)  # 给系统一些恢复时间
-
 
     async def process_audio_queue(self):
         """按顺序处理音频队列中的数据"""
@@ -623,6 +567,12 @@ class DialogSession:
         except Exception as e:
             print(f"会话错误: {e}")
         finally:
+            # 关闭OGG文件
+            if hasattr(self, 'is_ogg_file_open') and self.is_ogg_file_open:
+                self.ogg_file.close()
+                self.is_ogg_file_open = False
+                print(f"OGG音频文件已保存到: {self.ogg_file_path}")
+            
             if not self.is_audio_file_input:
                 self.audio_device.cleanup()
 
@@ -646,3 +596,23 @@ def save_output_to_file(audio_data: bytes, filename: str) -> None:
             f.write(audio_data)
     except IOError as e:
         print(f"Failed to save pcm file: {e}")
+
+
+# 如需直接运行该文件，可添加以下测试代码
+if __name__ == "__main__":
+    # 示例配置（需根据实际的config.py调整）
+    ws_config = {
+        "host": "your_server_host",
+        "port": your_server_port,
+        "path": "/your_ws_path"
+    }
+    
+    # 创建会话实例
+    session = DialogSession(
+        ws_config=ws_config,
+        output_audio_format="pcm",
+        use_microphone=False  # 使用ESP音频输入
+    )
+    
+    # 运行会话
+    asyncio.run(session.start())
