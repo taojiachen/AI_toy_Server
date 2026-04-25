@@ -19,9 +19,10 @@ async def main() -> None:
 
     # ---------- 初始化数据库连接池 ----------
     db_manager = AsyncMySQLManager(config.db_config)
+    await db_manager.ensure_database()
     await db_manager.create_pool()
-    # 同步初始化（例如建表）
-    await db_manager.create_device_table()
+    # 同步初始化（建表）
+    await db_manager.init_tables()
 
     # 创建对话会话
     # 默认使用ESP音频输入，只有明确指定--use-microphone时才使用麦克风
@@ -31,9 +32,12 @@ async def main() -> None:
     
     # 创建并启动ESP WebSocket服务器
     esp_server = ESPWebSocketServer(host='0.0.0.0', port=8765)
+
+    esp_server.db_manager = db_manager   # 新增属性
     
     # 设置ESP服务器引用到会话中
     session.set_esp_server(esp_server)
+    session.db_manager = db_manager   # 将数据库管理器注入到会话中，以便在需要时使用数据库功能
 
     # 将数据库管理器注入到需要数据库的组件（示例：session.db = db_manager）
     # 此处属于设计扩展，可按需传递

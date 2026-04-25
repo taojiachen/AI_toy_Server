@@ -1,13 +1,34 @@
 import aiomysql
-from typing import Dict, Any
+from typing import Dict, Any, Optional, List
 
 
 class AsyncMySQLManager:
-    """异步MySQL数据库管理器，提供连接池和增删改查操作"""
+    """异步MySQL数据库管理器，提供连接池和完整的玩具数据操作"""
 
     def __init__(self, config: Dict[str, Any]):
         self.config = config
         self.pool = None
+
+    async def ensure_database(self):
+        """连接MySQL服务器，自动创建数据库（如果不存在）"""
+        # 先用不指定数据库的方式连接
+        conn = await aiomysql.connect(
+            host=self.config["host"],
+            port=self.config["port"],
+            user=self.config["user"],
+            password=self.config["password"],
+            charset=self.config["charset"],
+            autocommit=True
+        )
+        try:
+            async with conn.cursor() as cur:
+                await cur.execute(
+                    f"CREATE DATABASE IF NOT EXISTS `{self.config['db']}` "
+                    f"CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+                )
+            print(f"✅ 数据库 `{self.config['db']}` 已确保存在")
+        finally:
+            conn.close()
 
     async def create_pool(self):
         """创建数据库连接池"""
@@ -20,7 +41,7 @@ class AsyncMySQLManager:
             minsize=self.config["minsize"],
             maxsize=self.config["maxsize"],
             charset=self.config["charset"],
-            autocommit=True  # 自动提交，简化操作
+            autocommit=True
         )
         print("✅ MySQL 连接池已创建")
 
@@ -32,66 +53,204 @@ class AsyncMySQLManager:
             print("🔴 MySQL 连接池已关闭")
 
     async def execute(self, sql: str, args: tuple = None) -> int:
-        """
-        执行增删改语句，返回影响行数
-        :param sql: SQL语句（可使用 %s 占位符）
-        :param args: 参数元组
-        """
+        """执行增删改语句，返回影响行数"""
         async with self.pool.acquire() as conn:
             async with conn.cursor() as cur:
                 affected = await cur.execute(sql, args)
-                await conn.commit()  # autocommit=True 时可不显式提交，此处保留确保
                 return affected
 
-    async def fetchone(self, sql: str, args: tuple = None) -> dict:
-        """
-        查询单条记录，以字典形式返回
-        """
+    async def fetchone(self, sql: str, args: tuple = None) -> Optional[Dict[str, Any]]:
+        """查询单条记录，返回字典或None"""
         async with self.pool.acquire() as conn:
             async with conn.cursor(aiomysql.DictCursor) as cur:
                 await cur.execute(sql, args)
                 return await cur.fetchone()
 
-    async def fetchall(self, sql: str, args: tuple = None) -> list:
-        """
-        查询多条记录，返回字典列表
-        """
+    async def fetchall(self, sql: str, args: tuple = None) -> List[Dict[str, Any]]:
+        """查询多条记录，返回字典列表"""
         async with self.pool.acquire() as conn:
             async with conn.cursor(aiomysql.DictCursor) as cur:
                 await cur.execute(sql, args)
                 return await cur.fetchall()
 
-    # ---------- 示例业务方法 ----------
-    async def create_device_table(self):
-        """示例：创建设备信息表"""
-        sql = """
-        CREATE TABLE IF NOT EXISTS device_info (
-            id INT AUTO_INCREMENT PRIMARY KEY,
-            mac VARCHAR(17) UNIQUE COMMENT 'MAC地址',
-            device_type VARCHAR(50) COMMENT '设备类型',
-            firmware_version VARCHAR(20) COMMENT '固件版本',
-            last_online TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '最后在线时间'
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-        """
-        await self.execute(sql)
-        print("✅ device_info 表已就绪")
+    # ==================== 建表 ====================
+    async def init_tables(self):
+        """创建所有需要的表（如果不存在）"""
+        # 注意：多语句执行时，需拆分执行，aiomysql 的 execute 不支持一次多条
+        statements = [
+            """CREATE TABLE IF NOT EXISTS devices (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                mac_address VARCHAR(17) NOT NULL UNIQUE COMMENT 'MAC地址',
+                name VARCHAR(100) COMMENT '设备名称',
+                preset_photo_url VARCHAR(500) COMMENT '预设儿童照片URL',
+                ai_generated_photo_url VARCHAR(500) COMMENT 'AI绘画图片URL',
+                persona_description TEXT COMMENT 'AI总结的儿童人物画像',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;""",
 
-    async def upsert_device(self, mac: str, device_type: str, firmware_version: str):
-        """录入或更新设备信息"""
-        sql = """
-        INSERT INTO device_info (mac, device_type, firmware_version)
-        VALUES (%s, %s, %s)
-        ON DUPLICATE KEY UPDATE device_type=VALUES(device_type),
-                                firmware_version=VALUES(firmware_version)
-        """
-        await self.execute(sql, (mac, device_type, firmware_version))
+            """CREATE TABLE IF NOT EXISTS device_status (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                device_id INT NOT NULL,
+                health TINYINT UNSIGNED DEFAULT 100 COMMENT '健康度 0-100',
+                satiety TINYINT UNSIGNED DEFAULT 100 COMMENT '饱食度 0-100',
+                cleanliness TINYINT UNSIGNED DEFAULT 100 COMMENT '清洁度 0-100',
+                recorded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (device_id) REFERENCES devices(id) ON DELETE CASCADE,
+                INDEX idx_device_time (device_id, recorded_at)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;""",
 
-    async def get_device_by_mac(self, mac: str) -> dict:
-        """根据MAC查询设备"""
-        sql = "SELECT * FROM device_info WHERE mac=%s"
+            """CREATE TABLE IF NOT EXISTS conversations (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                device_id INT NOT NULL,
+                started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                ended_at TIMESTAMP NULL,
+                summary_context TEXT COMMENT 'AI精简的对话上下文',
+                FOREIGN KEY (device_id) REFERENCES devices(id) ON DELETE CASCADE,
+                INDEX idx_device_start (device_id, started_at)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;""",
+
+            """CREATE TABLE IF NOT EXISTS messages (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                conversation_id INT NOT NULL,
+                role ENUM('user','assistant','system') NOT NULL,
+                content TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE,
+                INDEX idx_conv_time (conversation_id, created_at)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"""
+        ]
+        for stmt in statements:
+            await self.execute(stmt)
+        print("✅ 数据库表初始化完成（devices, device_status, conversations, messages）")
+
+    # ==================== 设备操作 ====================
+    async def upsert_device(self, mac: str, name: str, preset_photo_url: str = "",
+                            ai_generated_photo_url: str = "", persona_description: str = ""):
+        """插入或更新设备信息（以MAC地址为唯一键）"""
+        sql = """
+            INSERT INTO devices (mac_address, name, preset_photo_url, ai_generated_photo_url, persona_description)
+            VALUES (%s, %s, %s, %s, %s)
+            ON DUPLICATE KEY UPDATE
+                name = VALUES(name),
+                preset_photo_url = VALUES(preset_photo_url),
+                ai_generated_photo_url = VALUES(ai_generated_photo_url),
+                persona_description = VALUES(persona_description)
+        """
+        await self.execute(sql, (mac, name, preset_photo_url, ai_generated_photo_url, persona_description))
+
+    async def get_device_by_mac(self, mac: str) -> Optional[Dict[str, Any]]:
+        """根据MAC查询完整设备信息"""
+        return await self.fetchone("SELECT * FROM devices WHERE mac_address = %s", (mac,))
+
+    async def get_all_devices(self) -> List[Dict[str, Any]]:
+        """获取所有设备列表"""
+        return await self.fetchall("SELECT * FROM devices ORDER BY updated_at DESC")
+
+    async def update_preset_photo(self, mac: str, photo_url: str):
+        """单独更新预设照片（用户上传）"""
+        await self.execute(
+            "UPDATE devices SET preset_photo_url = %s WHERE mac_address = %s",
+            (photo_url, mac)
+        )
+
+    async def update_ai_photo(self, mac: str, photo_url: str):
+        """更新AI生成的图片"""
+        await self.execute(
+            "UPDATE devices SET ai_generated_photo_url = %s WHERE mac_address = %s",
+            (photo_url, mac)
+        )
+
+    async def update_persona(self, mac: str, persona_text: str):
+        """更新AI总结的儿童人物画像"""
+        await self.execute(
+            "UPDATE devices SET persona_description = %s WHERE mac_address = %s",
+            (persona_text, mac)
+        )
+
+    # ==================== 状态操作 ====================
+    async def record_status(self, mac: str, health: int, satiety: int, cleanliness: int):
+        """记录一条新的状态数据"""
+        device = await self.get_device_by_mac(mac)
+        if not device:
+            raise ValueError(f"设备 {mac} 不存在，请先创建设备")
+        await self.execute(
+            "INSERT INTO device_status (device_id, health, satiety, cleanliness) VALUES (%s, %s, %s, %s)",
+            (device["id"], health, satiety, cleanliness)
+        )
+
+    async def get_latest_status(self, mac: str) -> Optional[Dict[str, Any]]:
+        """获取设备最新状态"""
+        sql = """
+            SELECT ds.* FROM device_status ds
+            JOIN devices d ON ds.device_id = d.id
+            WHERE d.mac_address = %s
+            ORDER BY ds.recorded_at DESC LIMIT 1
+        """
         return await self.fetchone(sql, (mac,))
 
-    async def list_all_devices(self) -> list:
-        """列出所有设备"""
-        sql = "SELECT * FROM device_info ORDER BY last_online DESC"
-        return await self.fetchall(sql)
+    async def get_status_history(self, mac: str, limit: int = 20) -> List[Dict[str, Any]]:
+        """获取设备状态历史记录（最近N条）"""
+        sql = """
+            SELECT ds.health, ds.satiety, ds.cleanliness, ds.recorded_at
+            FROM device_status ds
+            JOIN devices d ON ds.device_id = d.id
+            WHERE d.mac_address = %s
+            ORDER BY ds.recorded_at DESC LIMIT %s
+        """
+        return await self.fetchall(sql, (mac, limit))
+
+    # ==================== 对话操作 ====================
+    async def create_conversation(self, mac: str) -> int:
+        """为指定设备创建新会话，返回会话ID"""
+        device = await self.get_device_by_mac(mac)
+        if not device:
+            raise ValueError(f"设备 {mac} 不存在")
+        async with self.pool.acquire() as conn:
+            async with conn.cursor(aiomysql.DictCursor) as cur:
+                await cur.execute(
+                    "INSERT INTO conversations (device_id) VALUES (%s)",
+                    (device["id"],)
+                )
+                await conn.commit()
+                return cur.lastrowid
+
+    async def end_conversation(self, conversation_id: int):
+        """标记会话结束"""
+        await self.execute(
+            "UPDATE conversations SET ended_at = NOW() WHERE id = %s",
+            (conversation_id,)
+        )
+
+    async def add_message(self, conversation_id: int, role: str, content: str):
+        """向会话添加一条消息"""
+        if role not in ('user', 'assistant', 'system'):
+            raise ValueError("角色必须为 user / assistant / system")
+        await self.execute(
+            "INSERT INTO messages (conversation_id, role, content) VALUES (%s, %s, %s)",
+            (conversation_id, role, content)
+        )
+
+    async def get_conversation_messages(self, conversation_id: int, limit: int = 100) -> List[Dict[str, Any]]:
+        """获取指定会话的消息列表（按时间正序）"""
+        return await self.fetchall(
+            "SELECT role, content, created_at FROM messages WHERE conversation_id = %s ORDER BY created_at ASC LIMIT %s",
+            (conversation_id, limit)
+        )
+
+    async def update_conversation_summary(self, conversation_id: int, summary: str):
+        """更新会话的精简上下文总结"""
+        await self.execute(
+            "UPDATE conversations SET summary_context = %s WHERE id = %s",
+            (summary, conversation_id)
+        )
+
+    async def get_device_latest_conversation(self, mac: str) -> Optional[Dict[str, Any]]:
+        """获取设备最近一次会话（若未结束）"""
+        sql = """
+            SELECT c.* FROM conversations c
+            JOIN devices d ON c.device_id = d.id
+            WHERE d.mac_address = %s
+            ORDER BY c.started_at DESC LIMIT 1
+        """
+        return await self.fetchone(sql, (mac,))

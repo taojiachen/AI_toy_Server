@@ -457,19 +457,29 @@ class ESPWebSocketServer:
             await self._handle_chat_message(websocket, message)
 
     async def _handle_device_info(self, websocket: websockets.WebSocketServerProtocol, msg_data: dict) -> None:
-        """处理设备信息"""
         mac = msg_data.get('mac', 'Unknown')
         device_type = msg_data.get('device_type', 'ESP32')
         firmware_version = msg_data.get('firmware_version', 'Unknown')
-        
-        logger.info(f"📱 设备信息: MAC={mac}, 类型={device_type}, 固件版本={firmware_version}")
-        
-        response = {
-            "status": "received", 
+        name = msg_data.get('name', f'设备_{mac[-5:]}')   # 可从单片机发来
+
+        logger.info(f"📱 设备信息: MAC={mac}, 类型={device_type}, 固件={firmware_version}")
+
+        if self.dialog_session:
+            self.dialog_session.mac_address = mac
+
+        # 写入数据库（如果 db_manager 存在）
+        if hasattr(self, 'db_manager') and self.db_manager:
+            try:
+                await self.db_manager.upsert_device(mac, name)
+                # 如果需要也可以存储 device_type、firmware_version，可调整 upsert_device
+            except Exception as e:
+                logger.error(f"保存设备信息到数据库失败: {e}")
+
+        await websocket.send(json.dumps({
+            "status": "received",
             "message": "设备信息已接收",
             "server_time": time.time()
-        }
-        await websocket.send(json.dumps(response))
+        }))
 
     async def _handle_wakeup(self, websocket: websockets.WebSocketServerProtocol) -> None:
         """处理唤醒指令"""

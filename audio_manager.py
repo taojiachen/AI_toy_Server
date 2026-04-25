@@ -82,6 +82,9 @@ class DialogSession:
         self.recv_timeout = recv_timeout
         self.is_audio_file_input = self.audio_file_path != ""
         self.use_microphone = use_microphone  # 标识是否使用电脑麦克风
+        self.db_manager = None
+        self.mac_address = None
+        self.conversation_id = None
 
         # 添加音频缓存相关属性
         self.current_audio_buffer = b''  # 缓存当前对话的所有音频数据
@@ -155,6 +158,21 @@ class DialogSession:
         self.esp_server = esp_server
         print("ESP服务器引用已设置")
 
+        # 新增方法
+    async def _ensure_conversation(self):
+        """确保存在活跃会话，返回 conversation_id"""
+        if self.conversation_id:
+            return self.conversation_id
+        if not self.db_manager or not self.mac_address:
+            return None
+        try:
+            self.conversation_id = await self.db_manager.create_conversation(self.mac_address)
+            print(f"创建新会话，conversation_id={self.conversation_id}")
+            return self.conversation_id
+        except Exception as e:
+            print(f"创建会话失败: {e}")
+            return None
+
     async def handle_server_response(self, response):
         """处理服务器响应"""
         if response['message_type'] == 'SERVER_ACK' and isinstance(response.get('payload_msg'), bytes):
@@ -216,6 +234,13 @@ class DialogSession:
                 await self.stop_real_time_sending()
                 # 清空累积缓冲区
                 self.accumulated_buffer = b''
+                self.current_reply_text = ''
+
+                # ✨ 新加：累积 AI 回复的流式文本
+            if event == 550:
+                content = payload_msg.get('content', '')
+                if content:
+                    self.current_reply_text += content
 
             if event == 350 and payload_msg.get("tts_type") in ["chat_tts_text", "external_rag"]:
                 # 无论is_sending_chat_tts_text状态如何，都在tts_type匹配时重置标志
@@ -225,7 +250,30 @@ class DialogSession:
                     except queue.Empty:
                         continue
                 self.is_sending_chat_tts_text = False
-    
+
+            # ✨ 新增：保存用户的语音识别结果
+            if event == 451:
+                results = payload_msg.get('results', [])
+                for result in results:
+                    # 只保存最终结果（非临时结果），通常 is_interim == False
+                    if not result.get('is_interim', True):   # 如果没有 is_interim 字段，默认当作临时，避免误存
+                        user_text = result.get('text', '')
+                        if user_text:
+                            print(f"用户说: {user_text}")
+                            await self._ensure_conversation()
+                            if self.conversation_id and self.db_manager:
+                                await self.db_manager.add_message(self.conversation_id, 'user', user_text)
+
+            if event == 351:
+                text = payload_msg.get('text', '')
+                full_reply = text if text else self.current_reply_text
+                if full_reply:
+                    print(f"AI 回复: {full_reply}")
+                    await self._ensure_conversation()
+                    if self.conversation_id and self.db_manager:
+                        await self.db_manager.add_message(self.conversation_id, 'AI', full_reply)
+                    self.current_reply_text = ''   
+
             if event == 459:
                 self.is_user_querying = False
                 if random.randint(0, 100000)%1000 == 0:
@@ -235,6 +283,12 @@ class DialogSession:
 
             # 当收到结束事件时，发送累积的完整音频数据（分块发送）
             if event == 359:
+                # 保存可能残留的 AI 文本
+                if self.current_reply_text:
+                    await self._ensure_conversation()
+                    if self.conversation_id and self.db_manager:
+                        await self.db_manager.add_message(self.conversation_id, 'assistant', self.current_reply_text)
+                    self.current_reply_text = ''
                 print("收到音频结束事件，发送剩余音频数据")
                 # 发送累积缓冲区中剩余的数据（即使不足480字节）
                 if len(self.accumulated_buffer) > 0:
@@ -338,10 +392,17 @@ class DialogSession:
         print(f"receive keyboard Ctrl+C")
         self.stop()
 
-    def stop(self):
+# stop 方法改为异步
+    async def stop(self):
         self.is_recording = False
         self.is_playing = False
         self.is_running = False
+        # 结束会话
+        if self.conversation_id and self.db_manager:
+            try:
+                await self.db_manager.end_conversation(self.conversation_id)
+            except Exception as e:
+                print(f"结束会话失败: {e}")
 
     async def receive_loop(self):
         try:
@@ -363,6 +424,8 @@ class DialogSession:
                             self.say_hello_over_event.set()
                         if self.mod == "text":
                             print("请输入内容：")
+                if 'event' in response and response['event'] == 350 and response['payload_msg'].get("tts_type") == "chat_tts_text":
+                    content = response['payload_msg'].get("content", "")
 
         except asyncio.CancelledError:
             print("接收任务已取消")
