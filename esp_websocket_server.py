@@ -22,7 +22,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('esp_audio_server.log'),
+        logging.FileHandler('esp_audio_server.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
@@ -62,7 +62,7 @@ class AudioConfig:
     channels: int = 1
     format: int = pyaudio.paInt16
     chunk_size: int = 960  # 60ms @16000Hz
-    buffer_size: int = 50  # 缓冲区帧数
+    buffer_size: int = 100  # 缓冲区帧数
     min_buffer_frames: int = 10  # 最小缓冲帧数以开始播放
     queue_warn_threshold: int = 45
 
@@ -323,7 +323,6 @@ class ESPWebSocketServer:
         self.audio_config = AudioConfig()
         self.frame_parser = AudioFrameParser()
         self.opus_decoder = OpusDecoder(self.audio_config.sample_rate, self.audio_config.channels)
-        self.audio_player = AudioPlayer(self.audio_config)
         
         # 帧序号跟踪
         self.last_frame_sequence = -1
@@ -428,19 +427,13 @@ class ESPWebSocketServer:
         pcm_data = self.opus_decoder.decode(opus_data, self.audio_config.chunk_size)
         if pcm_data is None:
             return
-        
-        # 添加到播放队列
-        if self.audio_player.add_pcm_data(pcm_data):
-            # 启动播放（如果还没开始）
-            if not self.audio_player.is_playing:
-                self.audio_player.start_playing()
             
-            # 转发给对话会话
-            if self.dialog_session and hasattr(self.dialog_session, 'client'):
-                try:
-                    await self.dialog_session.client.task_request(pcm_data)
-                except Exception as e:
-                    logger.error(f"❌ 转发音频数据到对话会话失败: {e}")
+        # 转发给对话会话
+        if self.dialog_session and hasattr(self.dialog_session, 'client'):
+            try:
+                await self.dialog_session.client.task_request(pcm_data)
+            except Exception as e:
+                logger.error(f"❌ 转发音频数据到对话会话失败: {e}")
 
     async def _handle_text_message(self, websocket: websockets.WebSocketServerProtocol, message: str) -> None:
         """处理文本消息"""
@@ -591,12 +584,6 @@ class ESPWebSocketServer:
             for conn in self.active_connections.copy():
                 close_tasks.append(self._safe_close_connection(conn))
             await asyncio.gather(*close_tasks, return_exceptions=True)
-        
-        # 清理音频相关资源
-        if hasattr(self, 'audio_player'):
-            self.audio_player.cleanup()
-        
-        logger.info("🔴 服务器资源清理完成")
 
     async def _safe_close_connection(self, websocket: websockets.WebSocketServerProtocol) -> None:
         """安全关闭连接"""
@@ -610,8 +597,6 @@ class ESPWebSocketServer:
         return {
             "server_running": self.server is not None,
             "active_connections": len(self.active_connections),
-            "audio_playing": self.audio_player.is_playing if self.audio_player else False,
-            "queue_size": self.audio_player.pcm_queue.qsize() if self.audio_player else 0,
             "last_frame_sequence": self.last_frame_sequence,
             "opus_consecutive_errors": self.opus_decoder.consecutive_error_count if self.opus_decoder else 0
         }

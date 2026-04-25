@@ -1,27 +1,2036 @@
-2025-12-17 22:11:42,114 - INFO - server listening on 0.0.0.0:8765
-2025-12-17 22:12:14,744 - INFO - connection open
-2025-12-17 22:17:09,173 - INFO - server listening on 0.0.0.0:8765
-2025-12-17 22:17:17,406 - INFO - connection open
-2025-12-17 22:34:58,661 - INFO - server listening on 0.0.0.0:8765
-2025-12-17 22:35:12,039 - INFO - connection open
-2025-12-17 22:37:25,569 - INFO - server listening on 0.0.0.0:8765
-2025-12-17 22:54:12,143 - INFO - server listening on 0.0.0.0:8765
-2025-12-17 22:54:31,010 - INFO - connection open
-2025-12-17 23:06:10,373 - INFO - [OK] Opus DLL加载成功: C:\Users\27103\Desktop\graduation_project\AI_toy_server\opus.dll
-2025-12-17 23:06:10,381 - INFO - [OK] OpusLib导入成功
-2025-12-17 23:06:10,381 - INFO - [OK] Protocol模块导入成功
-2025-12-17 23:06:10,899 - INFO - [OK] Opus解码器初始化成功: 16000Hz, 1声道
-2025-12-17 23:06:10,900 - INFO - [OK] WAV文件初始化成功: decoded_audio.wav
-2025-12-17 23:06:11,315 - INFO - [OK] 音频输出流已打开: 16000Hz, 1声道
-2025-12-17 23:06:11,315 - INFO - [OK] ESP WebSocket服务器初始化完成
-2025-12-17 23:06:11,327 - INFO - server listening on 0.0.0.0:8765
-2025-12-17 23:06:11,327 - INFO - [OK] ESP WebSocket服务器已启动: wss://0.0.0.0:8765
-2025-12-17 23:06:36,499 - INFO - connection open
-2025-12-17 23:06:36,500 - INFO - [CONNECT] 新ESP设备连接: 192.168.92.76:52277
-2025-12-17 23:06:36,532 - INFO - [RECV] 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1765983997}
-2025-12-17 23:06:36,532 - INFO - [DEVICE] 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
-2025-12-17 23:06:46,299 - INFO - [RECV] 收到文本消息: {"type":"wakeup"}
-2025-12-17 23:06:46,299 - INFO - [WAKEUP] 收到唤醒指令，重连大模型...
-2025-12-17 23:06:46,880 - INFO - [OK] 大模型重连成功
-2025-12-17 23:06:46,881 - INFO - [OK] WAV文件头已写入: decoded_audio.wav
-2025-12-17 23:06:46,882 - INFO - [OK] 音频播放线程已启动
+2025-12-21 20:39:22,416 - INFO - ✅ Opus DLL加载成功: C:\Users\27103\Desktop\graduation_project\AI_toy_server\opus.dll
+2025-12-21 20:39:22,424 - INFO - ✅ OpusLib导入成功
+2025-12-21 20:39:22,424 - INFO - ✅ Protocol模块导入成功
+2025-12-21 20:39:22,887 - INFO - ✅ Opus解码器初始化成功: 16000Hz, 1声道
+2025-12-21 20:39:22,887 - INFO - ✅ ESP WebSocket服务器初始化完成
+2025-12-21 20:39:22,893 - INFO - server listening on 0.0.0.0:8765
+2025-12-21 20:39:22,894 - INFO - ✅ ESP WebSocket服务器已启动: wss://0.0.0.0:8765
+2025-12-21 20:39:28,092 - INFO - connection open
+2025-12-21 20:39:28,093 - INFO - 🔌 新ESP设备连接: 192.168.92.76:56623
+2025-12-21 20:39:28,106 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766320768}
+2025-12-21 20:39:28,106 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 20:39:33,581 - INFO - 📩 收到文本消息: {"type":"wakeup"}
+2025-12-21 20:39:33,581 - INFO - 🔔 收到唤醒指令，重连大模型...
+2025-12-21 20:39:34,725 - INFO - ✅ 大模型重连成功
+2025-12-21 20:39:56,121 - WARNING - ⚠️  帧序号不连续（上一帧368，当前帧373）
+2025-12-21 20:41:08,447 - INFO - ✅ Opus DLL加载成功: C:\Users\27103\Desktop\graduation_project\AI_toy_server\opus.dll
+2025-12-21 20:41:08,453 - INFO - ✅ OpusLib导入成功
+2025-12-21 20:41:08,453 - INFO - ✅ Protocol模块导入成功
+2025-12-21 20:41:08,899 - INFO - ✅ Opus解码器初始化成功: 16000Hz, 1声道
+2025-12-21 20:41:08,900 - INFO - ✅ ESP WebSocket服务器初始化完成
+2025-12-21 20:41:08,905 - INFO - server listening on 0.0.0.0:8765
+2025-12-21 20:41:08,905 - INFO - ✅ ESP WebSocket服务器已启动: wss://0.0.0.0:8765
+2025-12-21 20:41:10,687 - INFO - connection open
+2025-12-21 20:41:10,687 - INFO - 🔌 新ESP设备连接: 192.168.92.76:56624
+2025-12-21 20:41:10,750 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766320870}
+2025-12-21 20:41:10,751 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 20:41:18,477 - INFO - 📩 收到文本消息: {"type":"wakeup"}
+2025-12-21 20:41:18,477 - INFO - 🔔 收到唤醒指令，重连大模型...
+2025-12-21 20:41:19,446 - INFO - ✅ 大模型重连成功
+2025-12-21 20:44:00,190 - INFO - ✅ Opus DLL加载成功: C:\Users\27103\Desktop\graduation_project\AI_toy_server\opus.dll
+2025-12-21 20:44:00,197 - INFO - ✅ OpusLib导入成功
+2025-12-21 20:44:00,197 - INFO - ✅ Protocol模块导入成功
+2025-12-21 20:44:00,619 - INFO - ✅ Opus解码器初始化成功: 16000Hz, 1声道
+2025-12-21 20:44:01,198 - INFO - ✅ 音频输出流已打开: 16000Hz, 1声道
+2025-12-21 20:44:01,198 - INFO - ✅ ESP WebSocket服务器初始化完成
+2025-12-21 20:44:01,205 - INFO - server listening on 0.0.0.0:8765
+2025-12-21 20:44:01,205 - INFO - ✅ ESP WebSocket服务器已启动: wss://0.0.0.0:8765
+2025-12-21 20:44:03,110 - INFO - connection open
+2025-12-21 20:44:03,112 - INFO - 🔌 新ESP设备连接: 192.168.92.76:56625
+2025-12-21 20:44:03,234 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766321043}
+2025-12-21 20:44:03,235 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 20:44:11,939 - INFO - 📩 收到文本消息: {"type":"wakeup"}
+2025-12-21 20:44:11,940 - INFO - 🔔 收到唤醒指令，重连大模型...
+2025-12-21 20:44:12,928 - INFO - ✅ 大模型重连成功
+2025-12-21 20:44:12,929 - INFO - ✅ 音频播放线程已启动
+2025-12-21 20:44:23,203 - INFO - 🔌 ESP设备断开连接: 192.168.92.76:56625, 原因: no close frame received or sent
+2025-12-21 20:44:23,204 - INFO - connection closed
+2025-12-21 20:44:27,069 - INFO - connection open
+2025-12-21 20:44:27,069 - INFO - 🔌 新ESP设备连接: 192.168.92.76:56626
+2025-12-21 20:44:28,486 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766321067}
+2025-12-21 20:44:28,486 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 20:45:00,019 - INFO - connection open
+2025-12-21 20:45:00,020 - INFO - 🔌 新ESP设备连接: 192.168.92.76:63846
+2025-12-21 20:45:00,073 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766321100}
+2025-12-21 20:45:00,073 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 20:45:07,452 - INFO - 🔌 ESP设备断开连接: 192.168.92.76:56626, 原因: no close frame received or sent
+2025-12-21 20:45:07,453 - INFO - connection closed
+2025-12-21 20:45:23,386 - INFO - 📩 收到文本消息: {"type":"wakeup"}
+2025-12-21 20:45:23,386 - INFO - 🔔 收到唤醒指令，重连大模型...
+2025-12-21 20:45:24,856 - INFO - ✅ 大模型重连成功
+2025-12-21 20:46:30,553 - INFO - 📩 收到文本消息: {"type":"wakeup"}
+2025-12-21 20:46:30,553 - INFO - 🔔 收到唤醒指令，重连大模型...
+2025-12-21 20:46:32,168 - INFO - ✅ 大模型重连成功
+2025-12-21 20:46:42,038 - INFO - ✅ Opus DLL加载成功: C:\Users\27103\Desktop\graduation_project\AI_toy_server\opus.dll
+2025-12-21 20:46:42,043 - INFO - ✅ OpusLib导入成功
+2025-12-21 20:46:42,044 - INFO - ✅ Protocol模块导入成功
+2025-12-21 20:46:42,429 - INFO - ✅ Opus解码器初始化成功: 16000Hz, 1声道
+2025-12-21 20:46:42,430 - INFO - ✅ ESP WebSocket服务器初始化完成
+2025-12-21 20:46:42,436 - INFO - server listening on 0.0.0.0:8765
+2025-12-21 20:46:42,436 - INFO - ✅ ESP WebSocket服务器已启动: wss://0.0.0.0:8765
+2025-12-21 20:46:43,772 - INFO - connection open
+2025-12-21 20:46:43,773 - INFO - 🔌 新ESP设备连接: 192.168.92.76:63847
+2025-12-21 20:46:43,814 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766321204}
+2025-12-21 20:46:43,815 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 20:46:53,952 - INFO - connection open
+2025-12-21 20:46:53,953 - INFO - 🔌 新ESP设备连接: 192.168.92.76:60577
+2025-12-21 20:46:53,978 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766321214}
+2025-12-21 20:46:53,978 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 20:46:55,362 - INFO - 🔌 ESP设备断开连接: 192.168.92.76:63847, 原因: no close frame received or sent
+2025-12-21 20:46:55,363 - INFO - connection closed
+2025-12-21 20:47:01,776 - INFO - 📩 收到文本消息: {"type":"wakeup"}
+2025-12-21 20:47:01,777 - INFO - 🔔 收到唤醒指令，重连大模型...
+2025-12-21 20:47:02,767 - INFO - ✅ 大模型重连成功
+2025-12-21 20:47:02,768 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,769 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,769 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,769 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,769 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,770 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,770 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,770 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,771 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,771 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,772 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,772 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,772 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,774 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,774 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,774 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,919 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,919 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:02,920 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,147 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,148 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,149 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,154 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,184 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,562 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,563 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,564 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,564 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,564 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,619 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,658 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,658 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,753 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,949 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:03,950 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,001 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,002 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,086 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,268 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,269 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,270 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,589 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,590 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,590 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,590 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,611 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,612 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,637 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,766 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,856 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:04,863 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,192 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,193 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,195 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,195 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,195 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,195 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,576 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,577 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,577 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,578 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,578 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,579 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,579 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,705 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,985 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,987 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,987 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:05,988 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:06,050 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:06,050 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:06,051 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:06,145 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:06,398 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:06,398 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:06,399 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:06,399 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:06,646 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:06,647 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:06,647 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:06,654 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:07,010 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:07,011 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:07,011 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:07,011 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:07,012 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:07,012 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:07,012 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:07,101 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,759 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,760 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,761 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,762 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,762 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,763 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,763 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,764 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,765 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,765 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,765 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,767 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,918 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,919 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,919 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,919 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:09,920 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,018 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,018 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,019 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,019 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,019 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,019 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,020 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,020 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,020 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,023 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,029 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,091 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,092 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,092 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,093 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,093 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,115 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,117 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,126 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,174 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,174 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,175 - WARNING - ⚠️  帧序号不连续（上一帧126，当前帧136）
+2025-12-21 20:47:10,175 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,176 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,176 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,209 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,253 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,515 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,516 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,516 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,517 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,613 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,614 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,700 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,709 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,931 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,932 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,932 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:10,940 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,763 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,764 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,764 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,765 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,766 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,766 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,766 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,766 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,767 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,767 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,767 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,767 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,767 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,769 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:13,769 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,024 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,025 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,025 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,026 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,031 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,032 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,032 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,033 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,033 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,050 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,067 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,068 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,108 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,116 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,117 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,117 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,118 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,126 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,191 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,191 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,203 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,204 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,205 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,205 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,209 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,225 - WARNING - ⚠️  帧序号不连续（上一帧192，当前帧203）
+2025-12-21 20:47:14,225 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,235 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,282 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,282 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,301 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,302 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,412 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,466 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,804 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,805 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,805 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,806 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,806 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,806 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,911 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:14,921 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,231 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,233 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,233 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,234 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,235 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,268 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,672 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,672 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,672 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,673 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,673 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,832 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,833 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,835 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:15,849 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,253 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,253 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,254 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,254 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,255 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,255 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,255 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,378 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,379 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,455 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,638 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,638 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,639 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,639 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:16,721 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,052 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,053 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,053 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,054 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,054 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,069 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,119 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,479 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,480 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,480 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,481 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,482 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,557 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,558 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,574 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,658 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,884 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,885 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:17,891 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,075 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,076 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,077 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,077 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,193 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,308 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,310 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,408 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,409 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,526 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,528 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,690 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,690 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,930 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,930 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,930 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:18,931 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,027 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,028 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,028 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,105 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,332 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,333 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,341 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,350 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,459 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,509 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,522 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,710 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,710 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,711 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,857 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:19,857 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:20,141 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:20,142 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:20,142 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:20,143 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:20,324 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:20,324 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:20,325 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:20,326 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:20,449 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:20,460 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:20,462 - ERROR - ❌ 处理消息错误: 'ESPWebSocketServer' object has no attribute 'audio_player'
+2025-12-21 20:47:24,492 - INFO - ✅ Opus DLL加载成功: C:\Users\27103\Desktop\graduation_project\AI_toy_server\opus.dll
+2025-12-21 20:47:24,505 - INFO - ✅ OpusLib导入成功
+2025-12-21 20:47:24,505 - INFO - ✅ Protocol模块导入成功
+2025-12-21 20:47:24,954 - INFO - ✅ Opus解码器初始化成功: 16000Hz, 1声道
+2025-12-21 20:47:25,062 - INFO - ✅ 音频输出流已打开: 16000Hz, 1声道
+2025-12-21 20:47:25,062 - INFO - ✅ ESP WebSocket服务器初始化完成
+2025-12-21 20:47:25,069 - INFO - server listening on 0.0.0.0:8765
+2025-12-21 20:47:25,069 - INFO - ✅ ESP WebSocket服务器已启动: wss://0.0.0.0:8765
+2025-12-21 20:47:26,100 - INFO - connection open
+2025-12-21 20:47:26,100 - INFO - 🔌 新ESP设备连接: 192.168.92.76:60578
+2025-12-21 20:47:26,127 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766321246}
+2025-12-21 20:47:26,127 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 20:47:37,040 - INFO - 🔌 ESP设备断开连接: 192.168.92.76:60578, 原因: no close frame received or sent
+2025-12-21 20:47:37,042 - INFO - connection closed
+2025-12-21 20:48:01,937 - INFO - connection open
+2025-12-21 20:48:01,938 - INFO - 🔌 新ESP设备连接: 192.168.92.76:65435
+2025-12-21 20:48:02,006 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766321282}
+2025-12-21 20:48:02,008 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 20:48:06,031 - INFO - 📩 收到文本消息: {"type":"wakeup"}
+2025-12-21 20:48:06,032 - INFO - 🔔 收到唤醒指令，重连大模型...
+2025-12-21 20:48:06,705 - INFO - ✅ 大模型重连成功
+2025-12-21 20:48:08,795 - WARNING - ⚠️  队列即将满（当前45/50帧）
+2025-12-21 20:48:08,796 - WARNING - ⚠️  队列即将满（当前46/50帧）
+2025-12-21 20:48:08,797 - WARNING - ⚠️  队列即将满（当前47/50帧）
+2025-12-21 20:48:08,975 - WARNING - ⚠️  队列即将满（当前48/50帧）
+2025-12-21 20:48:08,976 - WARNING - ⚠️  队列即将满（当前49/50帧）
+2025-12-21 20:48:08,977 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:08,994 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,178 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,196 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,198 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,228 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,229 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,259 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,259 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,275 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,391 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,416 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,417 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,446 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,446 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,477 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,478 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,492 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,592 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,618 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,619 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,633 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,781 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,804 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,805 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,819 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,820 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,835 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,836 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:09,851 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:09,993 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,007 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,008 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,023 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,024 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,039 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,039 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,055 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,194 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,209 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,210 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,224 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,423 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,435 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,436 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,451 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,451 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,466 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,466 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,481 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,608 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,635 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,636 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,666 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,666 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,697 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,699 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,713 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,811 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,823 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,824 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,838 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:10,839 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:10,854 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,033 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,056 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,056 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,087 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,087 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,117 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,120 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,148 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,149 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,164 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,215 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,241 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,241 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,256 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,300 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,319 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,320 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,335 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,469 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,492 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,492 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,508 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,644 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,664 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,665 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,680 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,681 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,695 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,878 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,895 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,898 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,911 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,911 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,927 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,928 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,942 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:11,968 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:11,989 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:12,265 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:12,284 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:12,284 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:12,300 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:12,300 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:12,315 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:12,315 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:12,330 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:12,330 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:12,346 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:12,347 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:12,362 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:12,399 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:12,425 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:12,455 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:12,472 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:12,503 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:12,519 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:12,519 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:12,534 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:12,671 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:12,688 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:12,689 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:12,704 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,095 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,111 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,112 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,126 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,126 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,141 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,143 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,157 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,158 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,172 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,173 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,188 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,188 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,203 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,285 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,297 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,298 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,313 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,314 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,329 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,472 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,485 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,485 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,499 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,500 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,515 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,516 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,530 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,706 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,718 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,719 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,734 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,735 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,749 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,891 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,905 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,906 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,921 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:13,921 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:13,937 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,083 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,108 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,109 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,123 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,124 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,138 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,139 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,154 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,294 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,308 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,309 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,323 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,323 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,339 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,505 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,527 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,528 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,543 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,544 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,559 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,731 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,747 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,748 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,763 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,764 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,778 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,779 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,793 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,909 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,934 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,935 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,950 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,950 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,966 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:14,966 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:14,981 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,108 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,135 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,135 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,164 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,165 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,180 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,181 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,196 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,334 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,352 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,353 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,367 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,530 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,553 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,554 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,569 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,569 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,584 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,584 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,599 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,753 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,772 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,773 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,788 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,789 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,803 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,803 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,818 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,929 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,943 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:15,944 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:15,959 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,137 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,161 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,162 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,177 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,178 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,192 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,193 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,208 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,354 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,379 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,381 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,395 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,396 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,411 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,412 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,427 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,540 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,565 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,566 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,581 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,776 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,799 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,800 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,815 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,815 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,830 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,831 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,845 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,950 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,970 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,971 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:16,985 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:16,986 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,001 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,002 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,017 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,158 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,173 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,174 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,188 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,378 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,390 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,392 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,405 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,405 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,421 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,421 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,436 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,468 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,482 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,483 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,498 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,834 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,856 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,857 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,872 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,873 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,888 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,889 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,903 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,904 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,919 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:17,919 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:17,935 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,191 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,216 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,217 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,231 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,233 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,246 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,247 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,262 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,263 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,277 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,278 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,292 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,294 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,309 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,309 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,324 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,423 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,448 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,449 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,463 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,517 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,540 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,541 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,571 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,838 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,866 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,867 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,882 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,882 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,897 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,898 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,913 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,915 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,928 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:18,930 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:18,944 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,204 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,224 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,225 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,239 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,240 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,255 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,255 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,271 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,271 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,286 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,287 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,301 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,630 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,644 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,645 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,659 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,660 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,675 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,675 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,690 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,690 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,706 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,707 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,722 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,724 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,738 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,739 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,754 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,843 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,862 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:19,865 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:19,878 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,235 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,253 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,254 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,269 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,270 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,284 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,285 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,299 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,300 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,314 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,316 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,330 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,436 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,455 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,456 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,471 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,471 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,486 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,486 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,501 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,660 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,674 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,675 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,689 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,690 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,705 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,706 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,720 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,785 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,798 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:20,799 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:20,813 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:21,066 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:21,077 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:21,078 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:21,093 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:21,093 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:21,108 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:21,109 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:21,123 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:21,261 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:21,280 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:21,281 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:21,295 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:21,296 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:21,311 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:21,311 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:21,326 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:21,367 - WARNING - ⚠️  队列即将满（当前50/50帧）
+2025-12-21 20:48:21,387 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 20:48:26,286 - INFO - 🔌 ESP设备断开连接: 192.168.92.76:65435, 原因: no close frame received or sent
+2025-12-21 20:48:26,288 - INFO - connection closed
+2025-12-21 20:48:29,284 - INFO - connection open
+2025-12-21 20:48:29,285 - INFO - 🔌 新ESP设备连接: 192.168.92.76:51092
+2025-12-21 20:48:29,310 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766321309}
+2025-12-21 20:48:29,311 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 20:51:47,733 - INFO - ✅ Opus DLL加载成功: C:\Users\27103\Desktop\graduation_project\AI_toy_server\opus.dll
+2025-12-21 20:51:47,741 - INFO - ✅ OpusLib导入成功
+2025-12-21 20:51:47,741 - INFO - ✅ Protocol模块导入成功
+2025-12-21 20:51:48,181 - INFO - ✅ Opus解码器初始化成功: 16000Hz, 1声道
+2025-12-21 20:51:48,397 - INFO - ✅ 音频输出流已打开: 16000Hz, 1声道
+2025-12-21 20:51:48,397 - INFO - ✅ ESP WebSocket服务器初始化完成
+2025-12-21 20:51:48,402 - INFO - server listening on 0.0.0.0:8765
+2025-12-21 20:51:48,403 - INFO - ✅ ESP WebSocket服务器已启动: wss://0.0.0.0:8765
+2025-12-21 20:51:49,562 - INFO - connection open
+2025-12-21 20:51:49,563 - INFO - 🔌 新ESP设备连接: 192.168.92.76:51093
+2025-12-21 20:51:49,581 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766321509}
+2025-12-21 20:51:49,582 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 20:52:05,521 - INFO - 📩 收到文本消息: {"type":"wakeup"}
+2025-12-21 20:52:05,521 - INFO - 🔔 收到唤醒指令，重连大模型...
+2025-12-21 20:52:06,084 - INFO - ✅ 大模型重连成功
+2025-12-21 20:52:06,085 - INFO - ✅ 音频播放线程已启动
+2025-12-21 20:55:38,717 - INFO - connection open
+2025-12-21 20:55:38,717 - INFO - 🔌 新ESP设备连接: 192.168.92.76:50196
+2025-12-21 20:55:38,763 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766321739}
+2025-12-21 20:55:38,763 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 20:55:39,687 - INFO - 🔌 ESP设备断开连接: 192.168.92.76:51093, 原因: sent 1011 (unexpected error) keepalive ping timeout; no close frame received
+2025-12-21 20:55:39,687 - INFO - connection closed
+2025-12-21 20:57:09,294 - INFO - 🔌 ESP设备断开连接: 192.168.92.76:50196, 原因: sent 1011 (unexpected error) keepalive ping timeout; no close frame received
+2025-12-21 20:57:09,295 - INFO - connection closed
+2025-12-21 20:57:13,346 - INFO - connection open
+2025-12-21 20:57:13,346 - INFO - 🔌 新ESP设备连接: 192.168.92.76:62034
+2025-12-21 20:57:13,400 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766321833}
+2025-12-21 20:57:13,400 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 20:58:31,664 - INFO - 📩 收到文本消息: {"type":"wakeup"}
+2025-12-21 20:58:31,665 - INFO - 🔔 收到唤醒指令，重连大模型...
+2025-12-21 20:58:32,546 - INFO - ✅ 大模型重连成功
+2025-12-21 21:12:07,454 - INFO - 🔌 ESP设备断开连接: 192.168.92.76:62034, 原因: no close frame received or sent
+2025-12-21 21:12:07,455 - INFO - connection closed
+2025-12-21 21:12:08,227 - INFO - connection open
+2025-12-21 21:12:08,228 - INFO - 🔌 新ESP设备连接: 192.168.92.76:55345
+2025-12-21 21:12:08,418 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766322728}
+2025-12-21 21:12:08,418 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 21:12:16,199 - INFO - 📩 收到文本消息: {"type":"wakeup"}
+2025-12-21 21:12:16,200 - INFO - 🔔 收到唤醒指令，重连大模型...
+2025-12-21 21:12:17,193 - INFO - ✅ 大模型重连成功
+2025-12-21 21:21:15,700 - INFO - 🔌 ESP设备断开连接: 192.168.92.76:55345, 原因: no close frame received or sent
+2025-12-21 21:21:15,701 - INFO - connection closed
+2025-12-21 21:21:17,914 - INFO - connection open
+2025-12-21 21:21:17,915 - INFO - 🔌 新ESP设备连接: 192.168.92.76:54789
+2025-12-21 21:21:17,945 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766323278}
+2025-12-21 21:21:17,946 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 21:22:19,058 - INFO - ✅ Opus DLL加载成功: C:\Users\27103\Desktop\graduation_project\AI_toy_server\opus.dll
+2025-12-21 21:22:19,063 - INFO - ✅ OpusLib导入成功
+2025-12-21 21:22:19,063 - INFO - ✅ Protocol模块导入成功
+2025-12-21 21:22:19,511 - INFO - ✅ Opus解码器初始化成功: 16000Hz, 1声道
+2025-12-21 21:22:19,516 - INFO - ✅ 音频输出流已打开: 16000Hz, 1声道
+2025-12-21 21:22:19,516 - INFO - ✅ ESP WebSocket服务器初始化完成
+2025-12-21 21:22:19,525 - INFO - server listening on 0.0.0.0:8765
+2025-12-21 21:22:19,525 - INFO - ✅ ESP WebSocket服务器已启动: wss://0.0.0.0:8765
+2025-12-21 21:22:21,404 - INFO - connection open
+2025-12-21 21:22:21,405 - INFO - 🔌 新ESP设备连接: 192.168.92.76:54790
+2025-12-21 21:22:21,477 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766323341}
+2025-12-21 21:22:21,478 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 21:26:03,149 - ERROR - data transfer failed
+Traceback (most recent call last):
+  File "C:\Users\27103\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.9_qbz5n2kfra8p0\LocalCache\local-packages\Python39\site-packages\websockets\legacy\protocol.py", line 968, in transfer_data
+    message = await self.read_message()
+  File "C:\Users\27103\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.9_qbz5n2kfra8p0\LocalCache\local-packages\Python39\site-packages\websockets\legacy\protocol.py", line 1038, in read_message
+    frame = await self.read_data_frame(max_size=self.max_size)
+  File "C:\Users\27103\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.9_qbz5n2kfra8p0\LocalCache\local-packages\Python39\site-packages\websockets\legacy\protocol.py", line 1113, in read_data_frame
+    frame = await self.read_frame(max_size)
+  File "C:\Users\27103\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.9_qbz5n2kfra8p0\LocalCache\local-packages\Python39\site-packages\websockets\legacy\protocol.py", line 1170, in read_frame
+    frame = await Frame.read(
+  File "C:\Users\27103\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.9_qbz5n2kfra8p0\LocalCache\local-packages\Python39\site-packages\websockets\legacy\framing.py", line 69, in read
+    data = await reader(2)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.9_3.9.3568.0_x64__qbz5n2kfra8p0\lib\asyncio\streams.py", line 723, in readexactly
+    await self._wait_for_data('readexactly')
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.9_3.9.3568.0_x64__qbz5n2kfra8p0\lib\asyncio\streams.py", line 517, in _wait_for_data
+    await self._waiter
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.9_3.9.3568.0_x64__qbz5n2kfra8p0\lib\asyncio\proactor_events.py", line 280, in _loop_reading
+    data = fut.result()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.9_3.9.3568.0_x64__qbz5n2kfra8p0\lib\asyncio\windows_events.py", line 817, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.9_3.9.3568.0_x64__qbz5n2kfra8p0\lib\asyncio\windows_events.py", line 462, in finish_recv
+    return ov.getresult()
+OSError: [WinError 121] 信号灯超时时间已到
+2025-12-21 21:26:03,188 - INFO - 🔌 ESP设备断开连接: 192.168.92.76:54790, 原因: no close frame received or sent
+2025-12-21 21:26:03,188 - INFO - connection closed
+2025-12-21 21:26:11,003 - INFO - connection open
+2025-12-21 21:26:11,003 - INFO - 🔌 新ESP设备连接: 192.168.92.76:63414
+2025-12-21 21:26:11,020 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766323571}
+2025-12-21 21:26:11,022 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 21:26:22,856 - INFO - 📩 收到文本消息: {"type":"wakeup"}
+2025-12-21 21:26:22,856 - INFO - 🔔 收到唤醒指令，重连大模型...
+2025-12-21 21:26:23,462 - INFO - ✅ 大模型重连成功
+2025-12-21 21:26:23,464 - INFO - ✅ 音频播放线程已启动
+2025-12-21 21:26:23,473 - ERROR - ❌ 播放音频失败: [Errno -9999] Unanticipated host error
+2025-12-21 21:26:23,666 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:23,907 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:24,014 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:24,123 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:24,233 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:24,343 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:24,498 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:24,606 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:24,714 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:24,822 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:24,931 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:25,040 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:25,149 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:25,307 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:25,414 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:25,524 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:25,635 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:25,744 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:25,944 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:26,057 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:26,167 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:26,270 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:26,380 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:26,491 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:26,605 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:26,742 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:26,853 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:26,963 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:27,072 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:27,183 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:27,382 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:27,493 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:27,601 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:27,710 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:27,819 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:27,974 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:28,084 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:28,194 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:28,303 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:28,411 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:28,521 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:28,631 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:28,791 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:28,894 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:29,003 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:29,209 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:29,311 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:29,418 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:29,525 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:29,633 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:29,749 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:29,858 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:29,967 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:30,076 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:30,232 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:30,340 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:30,449 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:30,559 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:30,669 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:30,837 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:30,952 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:31,061 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:31,169 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:31,277 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:31,455 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:31,571 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:31,680 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:31,789 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:31,900 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:32,008 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:32,116 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:32,272 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:32,381 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:32,498 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:32,607 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:32,716 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:32,894 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:32,995 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:33,097 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:33,206 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:33,315 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:33,423 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:33,532 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:33,703 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:33,813 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:33,921 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:34,029 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:34,134 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:34,318 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:34,429 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:34,537 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:34,644 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:34,751 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:34,861 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:34,973 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:35,082 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:35,361 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:35,463 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:35,573 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:35,682 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:35,793 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:35,909 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:36,011 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:36,124 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:36,232 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:36,367 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:36,470 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:36,578 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:36,688 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:36,803 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:36,912 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:37,021 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:37,191 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:37,307 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:37,416 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:37,525 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:37,633 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:37,802 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:37,904 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:38,015 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:38,122 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:38,232 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:38,342 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:38,449 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:38,656 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:38,771 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:38,877 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:38,986 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:39,095 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:39,254 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:39,362 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:39,471 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:39,577 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:39,686 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:39,847 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:39,953 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:40,062 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:40,172 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:40,280 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:40,389 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:40,498 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:40,670 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:40,774 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:40,885 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:40,997 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:41,106 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:41,281 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:41,393 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:41,506 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:41,616 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:41,726 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:41,834 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:41,947 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:42,106 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:42,216 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:42,322 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:42,429 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:42,539 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:42,742 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:42,848 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:42,958 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:43,069 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:43,178 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:43,339 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:43,449 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:43,558 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:43,667 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:43,772 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:43,881 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:43,990 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:44,155 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:44,261 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:44,370 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:44,480 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:44,587 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:44,695 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:44,804 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:44,969 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:45,083 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:45,379 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:45,487 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:45,598 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:45,702 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:45,811 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:45,921 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:46,032 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:46,140 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:46,250 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:46,359 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:46,473 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:46,583 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:46,691 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:46,799 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:46,918 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:47,034 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:47,143 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:47,252 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:47,362 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:47,471 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:47,630 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:47,738 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:47,842 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:47,951 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:48,059 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:48,263 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:48,373 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:48,483 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:48,591 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:48,700 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:48,809 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:48,921 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:49,076 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:49,185 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:49,295 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:49,404 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:49,514 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:49,679 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:49,780 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:49,889 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:49,998 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:50,106 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:50,214 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:50,315 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:50,500 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:50,612 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:50,720 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:50,831 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:50,943 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:51,112 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:51,213 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:51,324 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:51,433 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:51,541 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:51,726 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:51,838 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:51,952 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:52,060 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:52,171 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:52,278 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:52,388 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:52,560 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:52,670 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:52,779 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:26:52,892 - ERROR - ❌ 播放线程错误: Stream not open
+2025-12-21 21:28:00,741 - INFO - ✅ Opus DLL加载成功: C:\Users\27103\Desktop\graduation_project\AI_toy_server\opus.dll
+2025-12-21 21:28:00,747 - INFO - ✅ OpusLib导入成功
+2025-12-21 21:28:00,747 - INFO - ✅ Protocol模块导入成功
+2025-12-21 21:28:01,126 - INFO - ✅ Opus解码器初始化成功: 16000Hz, 1声道
+2025-12-21 21:28:01,131 - INFO - ✅ 音频输出流已打开: 16000Hz, 1声道
+2025-12-21 21:28:01,131 - INFO - ✅ ESP WebSocket服务器初始化完成
+2025-12-21 21:28:01,138 - INFO - server listening on 0.0.0.0:8765
+2025-12-21 21:28:01,138 - INFO - ✅ ESP WebSocket服务器已启动: wss://0.0.0.0:8765
+2025-12-21 21:28:01,583 - INFO - connection open
+2025-12-21 21:28:01,583 - INFO - 🔌 新ESP设备连接: 192.168.92.76:63415
+2025-12-21 21:28:01,606 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766323681}
+2025-12-21 21:28:01,606 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 21:28:15,742 - INFO - connection open
+2025-12-21 21:28:15,743 - INFO - 🔌 新ESP设备连接: 192.168.92.76:57216
+2025-12-21 21:28:15,764 - INFO - 📩 收到文本消息: {"type":"device_info","mac":"F0:9E:9E:22:22:DC","timestamp":1766323695}
+2025-12-21 21:28:15,764 - INFO - 📱 设备信息: MAC=F0:9E:9E:22:22:DC, 类型=ESP32, 固件版本=Unknown
+2025-12-21 21:28:21,662 - INFO - 🔌 ESP设备断开连接: 192.168.92.76:63415, 原因: no close frame received or sent
+2025-12-21 21:28:21,663 - INFO - connection closed
+2025-12-21 21:28:22,652 - INFO - 📩 收到文本消息: {"type":"wakeup"}
+2025-12-21 21:28:22,652 - INFO - 🔔 收到唤醒指令，重连大模型...
+2025-12-21 21:28:23,265 - INFO - ✅ 大模型重连成功
+2025-12-21 21:28:25,520 - WARNING - ⚠️  队列即将满（当前45/100帧）
+2025-12-21 21:28:25,521 - WARNING - ⚠️  队列即将满（当前46/100帧）
+2025-12-21 21:28:25,522 - WARNING - ⚠️  队列即将满（当前47/100帧）
+2025-12-21 21:28:25,523 - WARNING - ⚠️  队列即将满（当前48/100帧）
+2025-12-21 21:28:25,731 - WARNING - ⚠️  队列即将满（当前49/100帧）
+2025-12-21 21:28:25,732 - WARNING - ⚠️  队列即将满（当前50/100帧）
+2025-12-21 21:28:25,931 - WARNING - ⚠️  队列即将满（当前51/100帧）
+2025-12-21 21:28:25,932 - WARNING - ⚠️  队列即将满（当前52/100帧）
+2025-12-21 21:28:25,933 - WARNING - ⚠️  队列即将满（当前53/100帧）
+2025-12-21 21:28:25,933 - WARNING - ⚠️  队列即将满（当前54/100帧）
+2025-12-21 21:28:25,933 - WARNING - ⚠️  队列即将满（当前55/100帧）
+2025-12-21 21:28:26,154 - WARNING - ⚠️  队列即将满（当前56/100帧）
+2025-12-21 21:28:26,155 - WARNING - ⚠️  队列即将满（当前57/100帧）
+2025-12-21 21:28:26,341 - WARNING - ⚠️  队列即将满（当前58/100帧）
+2025-12-21 21:28:26,342 - WARNING - ⚠️  队列即将满（当前59/100帧）
+2025-12-21 21:28:26,342 - WARNING - ⚠️  队列即将满（当前60/100帧）
+2025-12-21 21:28:26,392 - WARNING - ⚠️  队列即将满（当前61/100帧）
+2025-12-21 21:28:26,393 - WARNING - ⚠️  队列即将满（当前62/100帧）
+2025-12-21 21:28:26,569 - WARNING - ⚠️  队列即将满（当前63/100帧）
+2025-12-21 21:28:26,570 - WARNING - ⚠️  队列即将满（当前64/100帧）
+2025-12-21 21:28:26,784 - WARNING - ⚠️  队列即将满（当前65/100帧）
+2025-12-21 21:28:26,785 - WARNING - ⚠️  队列即将满（当前66/100帧）
+2025-12-21 21:28:26,786 - WARNING - ⚠️  队列即将满（当前67/100帧）
+2025-12-21 21:28:26,786 - WARNING - ⚠️  队列即将满（当前68/100帧）
+2025-12-21 21:28:26,840 - WARNING - ⚠️  队列即将满（当前69/100帧）
+2025-12-21 21:28:26,870 - WARNING - ⚠️  队列即将满（当前70/100帧）
+2025-12-21 21:28:26,955 - WARNING - ⚠️  队列即将满（当前71/100帧）
+2025-12-21 21:28:26,979 - WARNING - ⚠️  队列即将满（当前72/100帧）
+2025-12-21 21:28:27,154 - WARNING - ⚠️  队列即将满（当前73/100帧）
+2025-12-21 21:28:27,155 - WARNING - ⚠️  队列即将满（当前74/100帧）
+2025-12-21 21:28:27,374 - WARNING - ⚠️  队列即将满（当前75/100帧）
+2025-12-21 21:28:27,375 - WARNING - ⚠️  队列即将满（当前76/100帧）
+2025-12-21 21:28:27,376 - WARNING - ⚠️  队列即将满（当前77/100帧）
+2025-12-21 21:28:27,376 - WARNING - ⚠️  队列即将满（当前78/100帧）
+2025-12-21 21:28:27,377 - WARNING - ⚠️  队列即将满（当前79/100帧）
+2025-12-21 21:28:27,568 - WARNING - ⚠️  队列即将满（当前80/100帧）
+2025-12-21 21:28:27,569 - WARNING - ⚠️  队列即将满（当前81/100帧）
+2025-12-21 21:28:27,623 - WARNING - ⚠️  队列即将满（当前82/100帧）
+2025-12-21 21:28:27,773 - WARNING - ⚠️  队列即将满（当前83/100帧）
+2025-12-21 21:28:27,774 - WARNING - ⚠️  队列即将满（当前84/100帧）
+2025-12-21 21:28:27,991 - WARNING - ⚠️  队列即将满（当前85/100帧）
+2025-12-21 21:28:27,992 - WARNING - ⚠️  队列即将满（当前86/100帧）
+2025-12-21 21:28:27,993 - WARNING - ⚠️  队列即将满（当前87/100帧）
+2025-12-21 21:28:27,994 - WARNING - ⚠️  队列即将满（当前88/100帧）
+2025-12-21 21:28:28,191 - WARNING - ⚠️  队列即将满（当前89/100帧）
+2025-12-21 21:28:28,192 - WARNING - ⚠️  队列即将满（当前90/100帧）
+2025-12-21 21:28:28,192 - WARNING - ⚠️  队列即将满（当前91/100帧）
+2025-12-21 21:28:28,193 - WARNING - ⚠️  队列即将满（当前92/100帧）
+2025-12-21 21:28:28,412 - WARNING - ⚠️  队列即将满（当前93/100帧）
+2025-12-21 21:28:28,413 - WARNING - ⚠️  队列即将满（当前94/100帧）
+2025-12-21 21:28:28,414 - WARNING - ⚠️  队列即将满（当前95/100帧）
+2025-12-21 21:28:28,593 - WARNING - ⚠️  队列即将满（当前96/100帧）
+2025-12-21 21:28:28,594 - WARNING - ⚠️  队列即将满（当前97/100帧）
+2025-12-21 21:28:28,594 - WARNING - ⚠️  队列即将满（当前98/100帧）
+2025-12-21 21:28:28,798 - WARNING - ⚠️  队列即将满（当前99/100帧）
+2025-12-21 21:28:28,799 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:28,816 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:28,817 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:28,832 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:28,832 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:28,848 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,011 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,031 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,032 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,047 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,047 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,062 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,253 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,264 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,266 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,280 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,280 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,295 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,412 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,434 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,435 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,449 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,450 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,464 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,464 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,479 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,623 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,648 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,649 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,664 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,665 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,680 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,680 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,696 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,826 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,850 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,851 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,866 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:29,867 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:29,882 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,028 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,054 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,055 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,069 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,070 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,084 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,092 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,106 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,247 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,263 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,264 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,278 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,278 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,294 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,294 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,309 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,440 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,463 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,463 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,479 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,643 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,662 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,663 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,677 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,678 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,693 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,857 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,876 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,876 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,891 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,891 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,907 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:30,907 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:30,923 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,050 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,064 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,065 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,079 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,079 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,095 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,256 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,281 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,282 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,297 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,298 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,312 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,312 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,329 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,459 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,485 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,485 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,500 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,500 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,516 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,666 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,687 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,689 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,702 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,703 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,718 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,718 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,734 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,876 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,890 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:31,891 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:31,905 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,182 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,200 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,201 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,216 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,216 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,231 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,232 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,247 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,247 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,261 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,261 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,277 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,278 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,293 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,294 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,308 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,492 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,512 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,513 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,528 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,528 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,544 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,694 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,721 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,722 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,736 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,736 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,751 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,753 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,767 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,894 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,915 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,916 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,930 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:32,931 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:32,946 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,097 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,117 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,118 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,132 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,134 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,148 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,148 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,164 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,311 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,334 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,335 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,349 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,508 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,532 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,533 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,547 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,548 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,563 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,563 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,579 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,713 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,729 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,730 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,745 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,746 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,761 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,762 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,777 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,925 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,948 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,949 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,963 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:33,964 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:33,979 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,127 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,149 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,150 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,165 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,166 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,180 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,181 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,195 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,327 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,351 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,353 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,367 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,368 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,383 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,532 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,555 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,556 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,569 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,570 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,586 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,745 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,773 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,774 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,789 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,790 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,803 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,943 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,960 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,961 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,976 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,977 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:34,991 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:34,992 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,006 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,146 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,161 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,161 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,177 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,177 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,192 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,193 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,208 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,355 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,380 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,381 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,396 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,555 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,582 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,583 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,597 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,597 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,612 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,613 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,628 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,628 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,644 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,761 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,784 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,786 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,800 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,800 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,815 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,965 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:35,989 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:35,990 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,005 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,006 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,020 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,274 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,287 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,289 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,303 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,304 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,318 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,318 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,333 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,333 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,348 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,374 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,394 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,394 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,410 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,609 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,628 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,630 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,644 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,645 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,660 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,660 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,676 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,789 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,801 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:36,801 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:36,817 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,012 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,034 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,034 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,050 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,050 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,065 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,065 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,081 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,081 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,097 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,203 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,223 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,224 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,239 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,240 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,255 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,399 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,411 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,412 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,427 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,427 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,443 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,624 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,646 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,647 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,661 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,662 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,676 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,826 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,846 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,847 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,861 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,861 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,877 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:37,877 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:37,892 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,035 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,049 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,049 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,064 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,065 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,079 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,080 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,095 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,224 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,251 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,252 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,267 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,428 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,440 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,441 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,455 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,456 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,471 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,472 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,487 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,488 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,502 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,649 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,671 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,671 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,687 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,688 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,702 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,840 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,856 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,857 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,872 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:38,873 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:38,887 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,042 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,059 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,060 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,074 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,074 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,090 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,448 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,465 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,466 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,480 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,480 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,496 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,496 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,511 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,512 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,526 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,526 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,542 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,543 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,558 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,559 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,587 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,652 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,681 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,681 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,712 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,858 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,883 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,884 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,899 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,899 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,915 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,915 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,931 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:39,931 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:39,962 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,067 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,089 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,089 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,104 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,106 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,120 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,290 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,315 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,316 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,331 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,481 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,503 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,504 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,518 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,519 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,533 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,534 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,549 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,676 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,689 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,690 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,704 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,705 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,720 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,721 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,735 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,885 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,907 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,907 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,922 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,924 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,938 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:40,939 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:40,953 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,085 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,109 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,110 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,125 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,295 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,313 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,314 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,329 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,329 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,344 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,345 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,360 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,361 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,376 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,495 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,515 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,515 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,530 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,700 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,718 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,719 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,734 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,734 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,750 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,914 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,930 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,931 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,962 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,963 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:41,993 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:41,994 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,008 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,111 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,124 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,126 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,140 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,141 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,155 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,156 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,170 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,323 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,346 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,347 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,362 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,363 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,378 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,521 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,533 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,534 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,549 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,550 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,564 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,725 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,750 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,750 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,765 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,766 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,781 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,783 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,797 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,798 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,812 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,930 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,953 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:42,954 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:42,969 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,135 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,155 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,156 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,170 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,171 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,186 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,343 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,356 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,357 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,372 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,372 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,388 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,389 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,402 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,546 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,558 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,559 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,573 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,574 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,589 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,590 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,604 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,753 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,776 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,777 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,792 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,792 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,807 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,961 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,978 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,979 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:43,993 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:43,994 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,009 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,160 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,180 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,181 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,196 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,196 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,212 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,212 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,227 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,366 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,385 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,385 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,416 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,416 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,446 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,578 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,599 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,600 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,614 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,615 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,630 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,776 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,803 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,804 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,819 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,820 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,834 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,834 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:44,850 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:44,981 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,007 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,008 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,022 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,023 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,038 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,194 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,215 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,216 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,230 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,230 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,246 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,246 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,261 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,391 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,416 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,417 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,446 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,446 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,462 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,591 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,618 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,619 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,634 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,634 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,663 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,664 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,679 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,680 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,694 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,796 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,819 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:45,819 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:45,835 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,000 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,021 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,022 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,036 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,037 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,052 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,205 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,223 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,224 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,238 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,239 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,254 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,256 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,269 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,519 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,536 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,537 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,551 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,552 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,566 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,566 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,582 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,582 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,597 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,620 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,643 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,644 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,658 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,827 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,845 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,846 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,860 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:46,860 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:46,876 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,046 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,062 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,064 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,078 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,078 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,094 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,094 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,109 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,110 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,124 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,136 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,155 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,251 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,263 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,457 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,483 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,483 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,498 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,499 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,514 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,515 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,529 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,642 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,654 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,656 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,669 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,669 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,685 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,730 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,747 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,749 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,763 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,883 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,904 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:47,905 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:47,919 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,018 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,042 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,043 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,057 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,058 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,073 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,256 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,278 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,279 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,293 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,294 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,309 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,378 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,403 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,404 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,418 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,488 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,511 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,512 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,526 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,526 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,557 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,614 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,633 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,876 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,898 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,899 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,914 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,914 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,930 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,930 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,945 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,961 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,976 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,976 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:48,992 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:48,995 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,022 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,060 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,079 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,284 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,297 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,298 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,314 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,315 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,329 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,492 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,513 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,514 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,529 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,530 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,545 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,545 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,561 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,687 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,701 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,702 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,717 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,718 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,733 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,892 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,919 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,920 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,934 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:49,936 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:49,951 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,097 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,121 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,123 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,137 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,138 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,151 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,308 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,323 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,324 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,338 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,340 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,354 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,355 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,370 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,400 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,415 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,416 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,430 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,518 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,540 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,541 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,555 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,720 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,740 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,741 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,755 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,758 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,771 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,808 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,832 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,898 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,910 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,911 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,926 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:50,927 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:50,942 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,129 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,143 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,144 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,159 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,161 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,176 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,256 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,270 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,270 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,285 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,532 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,550 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,551 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,565 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,565 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,581 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,582 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,597 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,617 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,628 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,629 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,644 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,697 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,722 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,724 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,737 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,963 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:51,987 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:51,988 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:52,004 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:52,005 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:52,019 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:52,019 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:52,034 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:52,049 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:52,066 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:52,074 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:52,098 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:52,351 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:52,377 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:52,378 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:52,393 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:52,394 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:52,408 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:52,409 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:52,424 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:52,425 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:52,438 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:52,453 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:52,470 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:52,534 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:52,548 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）
+2025-12-21 21:28:52,555 - WARNING - ⚠️  队列即将满（当前100/100帧）
+2025-12-21 21:28:52,579 - WARNING - ⚠️  缓冲区满，丢弃最旧帧（1920字节）

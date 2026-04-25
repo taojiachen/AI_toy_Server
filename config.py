@@ -24,11 +24,11 @@ start_session_req = {
         "speaker": "zh_female_xiaohe_jupiter_bigtts",
         # "speaker": "S_XXXXXX",  // 指定自定义的复刻音色,需要填下character_manifest
         # "speaker": "ICL_zh_female_aojiaonvyou_tob" // 指定官方复刻音色，不需要填character_manifest
-        "audio_config": {
-            "channel": 1,
-            "format": "pcm",
-            "sample_rate": 24000
-        },
+        # "audio_config": {
+        #     "channel": 1,
+        #     "format": "pcm",
+        #     "sample_rate": 24000
+        # },
     },
     "dialog": {
         "bot_name": "豆包",
@@ -59,6 +59,6 @@ output_audio_config = {
     "chunk": 3200,
     "format": "pcm",
     "channels": 1,
-    "sample_rate": 24000,
-    "bit_size": pyaudio.paFloat32
+    "sample_rate": 16000,
+    "bit_size": pyaudio.paInt16
 }
