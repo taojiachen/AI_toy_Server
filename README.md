@@ -35,3 +35,10 @@
    ```bash
    python main.py --mod=text --recv_timeout=120
    ```
+
+## 注意事项
+- 需要在火山控制台上开通端到端大模型服务，并获取对应的App ID和Access Key。
+- 安装火山引擎Python SDK
+   ```bash
+   pip install --upgrade "volcengine-python-sdk[ark]"
+   ```

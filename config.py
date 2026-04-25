@@ -1,3 +1,4 @@
+import os
 import uuid
 import pyaudio
 from dotenv import load_dotenv
@@ -67,8 +68,7 @@ output_audio_config = {
 }
 
 
-# config.py 新增内容
-import os
+
 
 db_config = {
     "host": os.getenv("DB_HOST", "localhost"),
