@@ -1,15 +1,14 @@
 import os
 import asyncio
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from volcenginesdkarkruntime import Ark
 from dotenv import load_dotenv
-import db_manager
 from db_manager import AsyncMySQLManager
 import config
 
 load_dotenv()
 
-# 从环境变量获取 API KEY（与 Chat 模型共用或单独配置）
 CHAT_API_KEY = os.getenv('CHAT_API_KEY')
 if not CHAT_API_KEY:
     raise RuntimeError("请在 .env 文件中设置 CHAT_API_KEY")
@@ -19,82 +18,27 @@ client = Ark(
     api_key=CHAT_API_KEY,
 )
 
-# ------------------- 对话上下文总结函数 -------------------
-async def summarize_dialog_context(mac: str, limit: int, db: AsyncMySQLManager):
-    """从数据库读取最近对话，调用大模型总结，存储到最新会话的 summary_context"""
-    # 1. 获取对话记录
-    dialog_lines = await db.get_recent_messages_by_device(mac, limit)
-    if not dialog_lines:
-        print("没有找到对话记录，无法生成总结。")
-        return
+# 线程池，用于执行同步阻塞的模型调用，避免卡住事件循环
+_executor = ThreadPoolExecutor(max_workers=2)
 
-    dialog_text = "\n".join([f"{msg['role']}: {msg['content']}" for msg in dialog_lines])
 
-    # 2. 构建总结提示词
-    summarize_prompt = f"""你是一个专业的对话摘要助手。下面是一个儿童与AI助手之间的一段连续对话记录。请仔细阅读所有消息，提取并总结出以下关键信息，以便未来AI能继续亲切、连贯地与孩子互动。
-
-请务必包含（如果对话中出现了）：
-- 孩子的姓名或昵称
-- 年龄（或大概的年龄段）
-- 性格特点（根据语气、问题类型、反应推断）
-- 兴趣爱好（反复提到的话题，如恐龙、画画、宇宙等）
-- 重要经历或事件（如生日、宠物、学校活动、家庭信息等）
-- 常用表达方式或口头禅
-- 其他任何有助于建立信任和延续感的细节
-
-总结要求：
-- 用第三人称，风格温暖自然，像一份小朋友的“熟人档案”
-- 只输出总结内容，不要任何额外说明或标题
-- 字数控制在 500 字以内
-- 如果某项信息对话中没有提及，就跳过，不要编造
-
-对话记录如下：
-{dialog_text}"""
-
-    # 3. 调用模型
-    print("正在调用大模型生成对话上下文总结...")
-    response = client.responses.create(
-        model="deepseek-v3-2-251201",
-        input=[{"role": "user", "content": summarize_prompt}],
+async def async_create_response(model: str, input_messages: list):
+    """在线程池中运行同步的 client.responses.create，不阻塞 asyncio 事件循环"""
+    loop = asyncio.get_running_loop()
+    return await loop.run_in_executor(
+        _executor,
+        lambda: client.responses.create(model=model, input=input_messages)
     )
 
-    summary_text = ""
-    if response.output:
-        for item in response.output:
-            if hasattr(item, 'content'):
-                for content_part in item.content:
-                    if content_part.type == 'output_text':
-                        summary_text += content_part.text
 
-    if not summary_text.strip():
-        print("❌ 生成总结失败，未得到有效文本。")
-        return
-
-    print(f"✅ 总结生成成功（前100字）：{summary_text.strip()[:100]}...")
-
-    # 4. 存储到数据库（最新会话的 summary_context）
-    # 获取或创建该设备的最新会话
-    conversation = await db.get_device_latest_conversation(mac)
-    if conversation:
-        conv_id = conversation['id']
-    else:
-        # 如果设备没有任何会话，先创建一个
-        print("设备尚无会话记录，正在创建新会话...")
-        conv_id = await db.create_conversation(mac)
-
-    await db.update_conversation_summary(conv_id, summary_text.strip())
-    print(f"📝 总结已存入会话 ID {conv_id} 的 summary_context 字段。")
-
-# ------------------- 人物画像生成函数 -------------------
+# ---------- 辅助函数 ----------
 def build_persona_prompt(dialog_lines: list, task_stats: dict) -> str:
-    """构建完整的画像分析提示词，空数据时自动补默认值"""
-    # 对话部分
+    """构建完整的人物画像分析提示词，空数据时自动补默认值"""
     if dialog_lines:
         dialog_text = "\n".join([f"{msg['role']}: {msg['content']}" for msg in dialog_lines])
     else:
         dialog_text = "暂无对话记录（孩子刚刚开始使用）"
 
-    # 任务数据部分，保证所有值非 None
     avg_health = task_stats.get("avg_health", 100) or 100
     avg_satiety = task_stats.get("avg_satiety", 100) or 100
     avg_cleanliness = task_stats.get("avg_cleanliness", 100) or 100
@@ -108,7 +52,6 @@ def build_persona_prompt(dialog_lines: list, task_stats: dict) -> str:
 
     record_count = task_stats.get("record_count", 0) or 0
 
-    # 任务偏好推理
     if avg_health < avg_satiety and avg_health < avg_cleanliness:
         pref = "更关注宠物健康"
     elif avg_satiety < avg_cleanliness:
@@ -143,6 +86,127 @@ def build_persona_prompt(dialog_lines: list, task_stats: dict) -> str:
     return prompt
 
 
+def extract_response_text(response) -> str:
+    """从模型响应中提取文本内容"""
+    text = ""
+    if response.output:
+        for item in response.output:
+            if hasattr(item, 'content'):
+                for content_part in item.content:
+                    if content_part.type == 'output_text':
+                        text += content_part.text
+    return text.strip()
+
+
+# ---------- 对外提供的核心分析函数 ----------
+async def summarize_with_history(mac: str, limit: int, db: AsyncMySQLManager):
+    """
+    读取旧摘要 + 最近对话，生成新的对话上下文摘要并存储到最新会话。
+    - 若旧摘要存在，将其与新对话合并更新；
+    - 否则只基于最新对话生成。
+    """
+    dialog_lines = await db.get_recent_messages_by_device(mac, limit)
+    if not dialog_lines:
+        print("没有对话记录，跳过总结。")
+        return
+
+    dialog_text = "\n".join([f"{msg['role']}: {msg['content']}" for msg in dialog_lines])
+
+    # 获取旧摘要
+    conversation = await db.get_device_latest_conversation(mac)
+    old_summary = ""
+    if conversation and conversation.get('summary_context'):
+        old_summary = conversation['summary_context']
+
+    # 构建提示词
+    if old_summary:
+        prompt = f"""你是一个专业的对话摘要助手。下面是一份关于小朋友的“熟人档案”以及最新对话记录。
+请结合旧档案和新对话，更新这份档案，确保保留所有关键信息，并将新对话中出现的新信息（名字、爱好、重要事件等）补充进去。
+
+旧档案：
+{old_summary}
+
+最新对话记录：
+{dialog_text}
+
+要求：
+- 用第三人称，温暖自然，像一份亲切的熟人档案
+- 只输出最终档案内容，不要任何标题或说明
+- 字数控制在500字以内
+- 如果某项信息对话中没有提及，不要编造
+"""
+    else:
+        prompt = f"""你是一个专业的对话摘要助手。下面是一个儿童与AI助手之间的连续对话记录。
+请提取并总结出以下关键信息，以便未来AI能继续亲切、连贯地与孩子互动：
+- 孩子的姓名或昵称、年龄
+- 性格特点、兴趣爱好
+- 重要经历或事件
+- 常用口头禅等
+
+要求：第三人称，温暖自然，只输出总结，500字以内。
+
+对话记录：
+{dialog_text}"""
+
+    print("📝 正在生成/更新对话上下文总结...")
+    # 使用线程池异步调用，避免阻塞事件循环
+    response = await async_create_response(
+        model="deepseek-v3-2-251201",
+        input_messages=[{"role": "user", "content": prompt}]
+    )
+    summary_text = extract_response_text(response)
+
+    if not summary_text:
+        print("❌ 总结生成失败，未得到有效文本。")
+        return
+
+    # 存储到最新会话
+    conv = await db.get_device_latest_conversation(mac)
+    if not conv:
+        print("设备尚无会话记录，正在创建新会话...")
+        conv_id = await db.create_conversation(mac)
+        conv = {'id': conv_id}
+    else:
+        conv_id = conv['id']
+
+    await db.update_conversation_summary(conv_id, summary_text)
+    print(f"✅ 新摘要已存入会话 {conv_id}。")
+
+
+async def generate_persona_analysis(mac: str, db: AsyncMySQLManager, limit: int = 100):
+    """
+    独立的人物画像生成函数，基于最近对话和任务统计生成画像并存储到 devices 表。
+    """
+    dialog_lines = await db.get_recent_messages_by_device(mac, limit)
+    task_stats = await db.get_task_statistics(mac)
+
+    prompt = build_persona_prompt(dialog_lines, task_stats)
+    print("🎨 正在生成人物画像...")
+    # 使用线程池异步调用
+    response = await async_create_response(
+        model="deepseek-v3-2-251201",
+        input_messages=[{"role": "user", "content": prompt}]
+    )
+    output_text = extract_response_text(response)
+
+    if output_text:
+        device = await db.get_device_by_mac(mac)
+        if device:
+            await db.update_persona(mac, output_text)
+            print("🖼️ 人物画像已更新到数据库。")
+        else:
+            print(f"设备 {mac} 不存在，跳过画像存储。")
+    else:
+        print("❌ 人物画像生成失败。")
+
+
+# ---------- 原有的命令行用总结函数（现在直接调用 summarize_with_history）----------
+async def summarize_dialog_context(mac: str, limit: int, db: AsyncMySQLManager):
+    """命令行 --summarize 模式使用的总结函数，直接调用带历史版本"""
+    await summarize_with_history(mac, limit, db)
+
+
+# ---------- 命令行入口 ----------
 async def main():
     parser = argparse.ArgumentParser(description="生成儿童人物画像或总结对话上下文")
     parser.add_argument("--mac", type=str, default=os.getenv("DEVICE_MAC", ""),
@@ -163,41 +227,13 @@ async def main():
     await db.init_tables()
 
     try:
-        # ---- 总结模式 ----
         if args.summarize:
             await summarize_dialog_context(args.mac, args.limit, db)
-            return
-
-        # ---- 人物画像生成模式 ----
-        dialog_lines = await db.get_recent_messages_by_device(args.mac, args.limit)
-        print(f"已获取 {len(dialog_lines)} 条对话记录")
-        task_stats = await db.get_task_statistics(args.mac)
-        print(f"任务统计：{task_stats}")
-        prompt = build_persona_prompt(dialog_lines, task_stats)
-        print("提示词组装完成，准备调用模型...")
-        response = client.responses.create(
-            model="deepseek-v3-2-251201",
-            input=[{"role": "user", "content": prompt}],
-        )
-        output_text = ""
-        if response.output:
-            for item in response.output:
-                if hasattr(item, 'content'):
-                    for content_part in item.content:
-                        if content_part.type == 'output_text':
-                            output_text += content_part.text
-        if not output_text:
-            print("未获取到有效文本")
-            return
-        print(f"生成的人物画像（前200字）: {output_text[:200]}...")
-        device = await db.get_device_by_mac(args.mac)
-        if device:
-            await db.update_persona(args.mac, output_text)
-            print(f"人物画像已存入设备 {args.mac}")
         else:
-            print(f"设备 {args.mac} 不存在，请先注册设备")
+            await generate_persona_analysis(args.mac, db, args.limit)
     finally:
         await db.close_pool()
+
 
 if __name__ == "__main__":
     asyncio.run(main())

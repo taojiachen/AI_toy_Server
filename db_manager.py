@@ -113,7 +113,7 @@ class AsyncMySQLManager:
             """CREATE TABLE IF NOT EXISTS messages (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 conversation_id INT NOT NULL,
-                role ENUM('user','assistant','system') NOT NULL,
+                role ENUM('user','AI','system') NOT NULL,
                 content TEXT NOT NULL,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE,
@@ -123,6 +123,15 @@ class AsyncMySQLManager:
         for stmt in statements:
             await self.execute(stmt)
         print("✅ 数据库表初始化完成（devices, device_status, conversations, messages）")
+
+        # try:
+        #     await self.execute(
+        #         "ALTER TABLE devices ADD COLUMN last_analysis_count INT DEFAULT 0 COMMENT '上次触发分析时的总消息数'"
+        #     )
+        #     print("✅ 添加字段 last_analysis_count 成功")
+        # except Exception:
+        #     # 字段已存在时会报错，忽略即可
+        #     pass
 
     # ==================== 设备操作 ====================
     async def upsert_device(self, mac: str, name: str, preset_photo_url: str = "",
@@ -224,8 +233,8 @@ class AsyncMySQLManager:
 
     async def add_message(self, conversation_id: int, role: str, content: str):
         """向会话添加一条消息"""
-        if role not in ('user', 'assistant', 'system'):
-            raise ValueError("角色必须为 user / assistant / system")
+        if role not in ('user', 'AI', 'system'):
+            raise ValueError("角色必须为 user / AI / system")
         await self.execute(
             "INSERT INTO messages (conversation_id, role, content) VALUES (%s, %s, %s)",
             (conversation_id, role, content)
@@ -309,3 +318,26 @@ class AsyncMySQLManager:
             "satiety_on_time": on_time_data["satiety_on_time"] if on_time_data else 0,
             "cleanliness_on_time": on_time_data["cleanliness_on_time"] if on_time_data else 0,
         }
+    
+    async def get_total_message_count(self, mac: str) -> int:
+        """获取指定设备的总消息数"""
+        sql = """
+            SELECT COUNT(*) as cnt FROM messages m
+            JOIN conversations c ON m.conversation_id = c.id
+            JOIN devices d ON c.device_id = d.id
+            WHERE d.mac_address = %s
+        """
+        result = await self.fetchone(sql, (mac,))
+        return result['cnt'] if result else 0
+
+    async def get_last_analysis_count(self, mac: str) -> int:
+        """获取上次分析时的消息总数"""
+        device = await self.get_device_by_mac(mac)
+        return device['last_analysis_count'] if device else 0
+
+    async def set_last_analysis_count(self, mac: str, count: int):
+        """更新上次分析时的消息总数"""
+        await self.execute(
+            "UPDATE devices SET last_analysis_count = %s WHERE mac_address = %s",
+            (count, mac)
+        )
