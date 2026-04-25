@@ -254,3 +254,58 @@ class AsyncMySQLManager:
             ORDER BY c.started_at DESC LIMIT 1
         """
         return await self.fetchone(sql, (mac,))
+
+    async def get_recent_messages_by_device(self, mac: str, limit: int = 100) -> List[Dict[str, Any]]:
+        """获取指定设备最近 limit 条对话消息（跨会话，按时间倒序，但返回正序）"""
+        sql = """
+            SELECT m.role, m.content, m.created_at
+            FROM messages m
+            JOIN conversations c ON m.conversation_id = c.id
+            JOIN devices d ON c.device_id = d.id
+            WHERE d.mac_address = %s
+            ORDER BY m.created_at DESC
+            LIMIT %s
+        """
+        rows = await self.fetchall(sql, (mac, limit))
+        # 倒过来变成正序
+        rows.reverse()
+        return rows
+
+    async def get_task_statistics(self, mac: str, days: int = 30) -> Dict[str, Any]:
+        """从 device_status 中提取简单的任务统计，用于模拟任务完成数据"""
+        # 最近 days 天的平均健康、饱食、清洁度
+        sql_avg = """
+            SELECT 
+                AVG(health) as avg_health,
+                AVG(satiety) as avg_satiety,
+                AVG(cleanliness) as avg_cleanliness,
+                COUNT(*) as record_count
+            FROM device_status ds
+            JOIN devices d ON ds.device_id = d.id
+            WHERE d.mac_address = %s
+            AND ds.recorded_at >= DATE_SUB(NOW(), INTERVAL %s DAY)
+        """
+        avg_data = await self.fetchone(sql_avg, (mac, days))
+
+        # 按时完成的模拟：假设健康度 > 80 表示按时喂养，饱食度 > 80 表示按时喂食...
+        sql_on_time = """
+            SELECT 
+                SUM(CASE WHEN health > 80 THEN 1 ELSE 0 END) / COUNT(*) AS health_on_time,
+                SUM(CASE WHEN satiety > 80 THEN 1 ELSE 0 END) / COUNT(*) AS satiety_on_time,
+                SUM(CASE WHEN cleanliness > 80 THEN 1 ELSE 0 END) / COUNT(*) AS cleanliness_on_time
+            FROM device_status ds
+            JOIN devices d ON ds.device_id = d.id
+            WHERE d.mac_address = %s
+            AND ds.recorded_at >= DATE_SUB(NOW(), INTERVAL %s DAY)
+        """
+        on_time_data = await self.fetchone(sql_on_time, (mac, days))
+
+        return {
+            "avg_health": avg_data["avg_health"] if avg_data else 0,
+            "avg_satiety": avg_data["avg_satiety"] if avg_data else 0,
+            "avg_cleanliness": avg_data["avg_cleanliness"] if avg_data else 0,
+            "record_count": avg_data["record_count"] if avg_data else 0,
+            "health_on_time": on_time_data["health_on_time"] if on_time_data else 0,
+            "satiety_on_time": on_time_data["satiety_on_time"] if on_time_data else 0,
+            "cleanliness_on_time": on_time_data["cleanliness_on_time"] if on_time_data else 0,
+        }
