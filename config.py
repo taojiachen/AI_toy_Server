@@ -1,5 +1,8 @@
 import uuid
 import pyaudio
+from dotenv import load_dotenv
+
+load_dotenv()  # 自动读取 .env 文件，加载到环境变量
 
 # 配置信息
 ws_connect_config = {
@@ -70,10 +73,15 @@ import os
 db_config = {
     "host": os.getenv("DB_HOST", "localhost"),
     "port": int(os.getenv("DB_PORT", 3306)),
-    "user": os.getenv("DB_USER", "your_user"),
-    "password": os.getenv("DB_PASSWORD", "your_password"),
-    "db": os.getenv("DB_NAME", "your_database"),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+    "db": os.getenv("DB_NAME"),
     "minsize": 1,          # 连接池最小连接数
     "maxsize": 10,         # 连接池最大连接数
     "charset": "utf8mb4"
 }
+
+# 启动时检查关键配置是否存在
+_missing = [k for k in ("user", "password", "db") if not db_config[k]]
+if _missing:
+    raise RuntimeError(f"数据库配置缺失，请设置环境变量: {', '.join(_missing)}")

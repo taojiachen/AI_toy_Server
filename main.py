@@ -5,6 +5,8 @@ import config
 from audio_manager import DialogSession
 from esp_websocket_server import ESPWebSocketServer
 
+from db_manager import AsyncMySQLManager   # 新增
+
 async def main() -> None:
     parser = argparse.ArgumentParser(description="Real-time Dialog Client")
     parser.add_argument("--format", type=str, default="pcm", help="The audio format (e.g., pcm, pcm_s16le).")
@@ -14,6 +16,12 @@ async def main() -> None:
     parser.add_argument("--use-microphone", action="store_true", help="Use computer microphone instead of ESP device audio")
 
     args = parser.parse_args()
+
+    # ---------- 初始化数据库连接池 ----------
+    db_manager = AsyncMySQLManager(config.db_config)
+    await db_manager.create_pool()
+    # 同步初始化（例如建表）
+    await db_manager.create_device_table()
 
     # 创建对话会话
     # 默认使用ESP音频输入，只有明确指定--use-microphone时才使用麦克风
@@ -26,6 +34,9 @@ async def main() -> None:
     
     # 设置ESP服务器引用到会话中
     session.set_esp_server(esp_server)
+
+    # 将数据库管理器注入到需要数据库的组件（示例：session.db = db_manager）
+    # 此处属于设计扩展，可按需传递
     
     # 定义服务器任务
     async def start_server():
@@ -43,11 +54,16 @@ async def main() -> None:
     
     # 同时运行服务器和客户端任务
     # 使用gather来运行两个任务，并设置return_exceptions=True以便一个任务失败不会影响另一个
-    await asyncio.gather(
-        start_server(),
-        start_client(),
-        return_exceptions=True
-    )
+    # ---------- 并行运行 ----------
+    try:
+        await asyncio.gather(
+            start_server(),
+            start_client(),
+            return_exceptions=True
+        )
+    finally:
+        # 清理资源
+        await db_manager.close_pool()
 
 if __name__ == "__main__":
     asyncio.run(main())
