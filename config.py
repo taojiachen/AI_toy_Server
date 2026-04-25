@@ -62,3 +62,18 @@ output_audio_config = {
     "sample_rate": 16000,
     "bit_size": pyaudio.paInt16
 }
+
+
+# config.py 新增内容
+import os
+
+db_config = {
+    "host": os.getenv("DB_HOST", "localhost"),
+    "port": int(os.getenv("DB_PORT", 3306)),
+    "user": os.getenv("DB_USER", "your_user"),
+    "password": os.getenv("DB_PASSWORD", "your_password"),
+    "db": os.getenv("DB_NAME", "your_database"),
+    "minsize": 1,          # 连接池最小连接数
+    "maxsize": 10,         # 连接池最大连接数
+    "charset": "utf8mb4"
+}
