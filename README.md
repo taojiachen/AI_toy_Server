@@ -38,7 +38,11 @@
 
 ## 注意事项
 - 需要在火山控制台上开通端到端大模型服务，并获取对应的App ID和Access Key。
-- 安装火山引擎Python SDK
+- 安装火山引擎Python SDK(AI推理任务画像，精简上下文)
    ```bash
    pip install --upgrade "volcengine-python-sdk[ark]"
+   ```
+- 安装异步IO库（AI绘图模块使用
+   ```bash
+   pip install aiohttp aiofiles
    ```

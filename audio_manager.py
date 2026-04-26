@@ -16,6 +16,7 @@ import pyaudio
 
 import config
 from realtime_dialog_client import RealtimeDialogClient
+from AI_toy_picture import generate_and_save_images
 from persona_generator import summarize_with_history, generate_persona_analysis
 
 
@@ -185,6 +186,9 @@ class DialogSession:
                 await generate_persona_analysis(self.mac_address, self.db_manager)
                 await self.db_manager.set_last_analysis_count(self.mac_address, total_msgs)
                 print(f"✅ 分析完成，last_analysis_count 更新为 {total_msgs}")
+                # 触发 AI 图片生成任务
+                asyncio.create_task(generate_and_save_images(self.mac_address, self.db_manager))
+                print("🎨 已触发 AI 图片生成任务")
         except Exception as e:
             print(f"自动分析失败: {e}")
         finally:
