@@ -490,29 +490,49 @@ class ESPWebSocketServer:
             return
         
         try:
-            # 关闭现有连接
+            # ---------- 1. 加载最新的历史摘要 ----------
+            mac = self.dialog_session.mac_address
+            if mac and hasattr(self, 'db_manager') and self.db_manager:
+                summary = await self.db_manager.get_latest_summary_by_mac(mac)
+                if summary:
+                    original_role = self.dialog_session.custom_start_session_req["dialog"]["system_role"]
+                    # 移除旧的【历史对话记忆】部分并重新拼接（简单覆盖）
+                    enhanced_role = f"{original_role}\n\n【历史对话记忆】\n{summary}\n\n请根据以上历史记忆继续与小朋友自然对话。"
+                    self.dialog_session.custom_start_session_req["dialog"]["system_role"] = enhanced_role
+                    logger.info(f"✅ 已刷新历史摘要，长度 {len(summary)} 字符")
+                else:
+                    logger.info("ℹ️ 未找到历史摘要，将作为新对话开始")
+                    # 如需清空记忆，可以还原原始 role，通常保持原样即可
+            else:
+                logger.warning("⚠️ 无法获取 MAC 地址或数据库管理器，跳过摘要加载")
+
+            # ---------- 2. 同步更新客户端的 start_session_req ----------
+            import copy
+            self.dialog_session.client.start_session_req = copy.deepcopy(self.dialog_session.custom_start_session_req)
+
+            # ---------- 3. 关闭现有连接（如果存在）----------
             if hasattr(self.dialog_session.client, 'close'):
                 await self.dialog_session.client.close()
+                await asyncio.sleep(0.1)  # 确保连接完全关闭
             
-            # 重新连接
+            # ---------- 4. 重新建立 WebSocket 连接 ----------
             await self.dialog_session.client.connect()
             
-            # 重启接收循环
+            # ---------- 5. 重启接收循环 ----------
             if hasattr(self.dialog_session, 'restart_receive_loop'):
                 await self.dialog_session.restart_receive_loop()
             else:
-                # 备用重启方法
                 await self.dialog_session.client.say_hello()
                 if hasattr(self.dialog_session, '_receive_loop_task') and not self.dialog_session._receive_loop_task.done():
                     self.dialog_session._receive_loop_task.cancel()
                 self.dialog_session._receive_loop_task = asyncio.create_task(self.dialog_session.receive_loop())
             
-            # 重置状态
+            # 重置会话状态标志
             self.dialog_session.is_session_finished = False
             self.dialog_session.is_user_querying = False
             self.dialog_session.is_sending_chat_tts_text = False
             
-            logger.info("✅ 大模型重连成功")
+            logger.info("✅ 大模型重连成功（已加载最新记忆）")
             await websocket.send(json.dumps({"status": "success", "message": "大模型重连成功"}))
             
         except Exception as e:

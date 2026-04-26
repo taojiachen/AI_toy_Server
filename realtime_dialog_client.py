@@ -1,6 +1,7 @@
 import gzip
 import json
 from typing import Dict, Any
+import copy
 
 import websockets
 
@@ -10,13 +11,18 @@ import protocol
 
 class RealtimeDialogClient:
     def __init__(self, config: Dict[str, Any], session_id: str, output_audio_format: str = "pcm",
-                 mod: str = "audio", recv_timeout: int = 10) -> None:
+                 mod: str = "audio", recv_timeout: int = 10, start_session_req: Dict[str, Any] = None) -> None:
         self.config = config
         self.logid = ""
         self.session_id = session_id
         self.output_audio_format = output_audio_format
         self.mod = mod
         self.recv_timeout = recv_timeout
+        # 使用传入的 start_session_req 或全局配置的深拷贝，避免修改原始对象
+        if start_session_req is not None:
+            self.start_session_req = copy.deepcopy(start_session_req)
+        else:
+            self.start_session_req = copy.deepcopy(config.start_session_req)
         self.ws = None
 
     async def connect(self) -> None:
@@ -42,13 +48,16 @@ class RealtimeDialogClient:
         print(f"StartConnection response: {protocol.parse_response(response)}")
 
         # 扩大这个参数，可以在一段时间内保持静默，主要用于text模式，参数范围[10,120]
-        config.start_session_req["dialog"]["extra"]["recv_timeout"] = self.recv_timeout
+        self.start_session_req["dialog"]["extra"]["recv_timeout"] = self.recv_timeout
         # 这个参数，在text或者audio_file模式，可以在一段时间内保持静默
-        config.start_session_req["dialog"]["extra"]["input_mod"] = self.mod
+        self.start_session_req["dialog"]["extra"]["input_mod"] = self.mod
         # StartSession request
         if self.output_audio_format == "pcm_s16le":
-            config.start_session_req["tts"]["audio_config"]["format"] = "pcm_s16le"
-        request_params = config.start_session_req
+            # 确保 audio_config 字典存在
+            if "audio_config" not in self.start_session_req["tts"]:
+                self.start_session_req["tts"]["audio_config"] = {}
+            self.start_session_req["tts"]["audio_config"]["format"] = "pcm_s16le"
+        request_params = self.start_session_req
         payload_bytes = str.encode(json.dumps(request_params))
         payload_bytes = gzip.compress(payload_bytes)
         start_session_request = bytearray(protocol.generate_header())
@@ -115,7 +124,7 @@ class RealtimeDialogClient:
     async def chat_rag_text(self, is_user_querying: bool, external_rag: str) -> None:
         if is_user_querying:
             return
-        """发送Chat TTS Text消息"""
+        """发送Chat RAG Text消息"""
         payload = {
             "external_rag": external_rag,
         }
