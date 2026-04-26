@@ -124,29 +124,56 @@ class AsyncMySQLManager:
             await self.execute(stmt)
         print("✅ 数据库表初始化完成（devices, device_status, conversations, messages）")
 
-        # try:
-        #     await self.execute(
-        #         "ALTER TABLE devices ADD COLUMN last_analysis_count INT DEFAULT 0 COMMENT '上次触发分析时的总消息数'"
-        #     )
-        #     print("✅ 添加字段 last_analysis_count 成功")
-        # except Exception:
-        #     # 字段已存在时会报错，忽略即可
-        #     pass
+        try:
+            await self.execute(
+                "ALTER TABLE devices ADD COLUMN last_analysis_count INT DEFAULT 0 COMMENT '上次触发分析时的总消息数'"
+            )
+            print("✅ 添加字段 last_analysis_count 成功")
+        except Exception:
+            # 字段已存在时会报错，忽略即可
+            pass
 
     # ==================== 设备操作 ====================
-    async def upsert_device(self, mac: str, name: str, preset_photo_url: str = "",
-                            ai_generated_photo_url: str = "", persona_description: str = ""):
-        """插入或更新设备信息（以MAC地址为唯一键）"""
-        sql = """
-            INSERT INTO devices (mac_address, name, preset_photo_url, ai_generated_photo_url, persona_description)
-            VALUES (%s, %s, %s, %s, %s)
-            ON DUPLICATE KEY UPDATE
-                name = VALUES(name),
-                preset_photo_url = VALUES(preset_photo_url),
-                ai_generated_photo_url = VALUES(ai_generated_photo_url),
-                persona_description = VALUES(persona_description)
+    async def upsert_device(self, mac: str, name: str = None,
+                            preset_photo_url: str = None,
+                            ai_generated_photo_url: str = None,
+                            persona_description: str = None):
         """
-        await self.execute(sql, (mac, name, preset_photo_url, ai_generated_photo_url, persona_description))
+        插入或更新设备信息（以MAC地址为唯一键）
+        更新时只更新传入的非 None 字段，避免意外覆盖已有数据
+        """
+        # 先查询设备是否存在
+        device = await self.get_device_by_mac(mac)
+        if device:
+            # 更新操作：只更新传入的非 None 字段
+            updates = []
+            values = []
+            if name is not None:
+                updates.append("name = %s")
+                values.append(name)
+            if preset_photo_url is not None:
+                updates.append("preset_photo_url = %s")
+                values.append(preset_photo_url)
+            if ai_generated_photo_url is not None:
+                updates.append("ai_generated_photo_url = %s")
+                values.append(ai_generated_photo_url)
+            if persona_description is not None:
+                updates.append("persona_description = %s")
+                values.append(persona_description)
+            if updates:
+                sql = f"UPDATE devices SET {', '.join(updates)} WHERE mac_address = %s"
+                values.append(mac)
+                await self.execute(sql, tuple(values))
+            # 如果 updates 为空，说明没有要更新的字段，直接跳过
+        else:
+            # 插入操作：需提供完整字段（缺失字段使用空字符串）
+            sql = """
+                INSERT INTO devices (mac_address, name, preset_photo_url, ai_generated_photo_url, persona_description)
+                VALUES (%s, %s, %s, %s, %s)
+            """
+            await self.execute(sql, (mac, name or '', preset_photo_url or '',
+                                    ai_generated_photo_url or '', persona_description or ''))
+        
 
     async def get_device_by_mac(self, mac: str) -> Optional[Dict[str, Any]]:
         """根据MAC查询完整设备信息"""

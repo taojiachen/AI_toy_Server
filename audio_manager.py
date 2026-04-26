@@ -17,7 +17,7 @@ import pyaudio
 import config
 from realtime_dialog_client import RealtimeDialogClient
 
-# from persona_generator import summarize_with_history, generate_persona_analysis
+from persona_generator import summarize_with_history, generate_persona_analysis
 
 
 
@@ -88,7 +88,7 @@ class DialogSession:
         self.db_manager = None
         self.mac_address = None
         self.conversation_id = None
-        # self._analysis_in_progress = False   # 防止重复触发分析
+        self._analysis_in_progress = False   # 防止重复触发分析
 
         # 添加音频缓存相关属性
         self.current_audio_buffer = b''  # 缓存当前对话的所有音频数据
@@ -177,33 +177,33 @@ class DialogSession:
             print(f"创建会话失败: {e}")
             return None
         
-    # async def _try_auto_analysis(self):
-    #     """检查是否需要自动触发分析"""
-    #     if self._analysis_in_progress or not self.db_manager or not self.mac_address:
-    #         return
-    #     try:
-    #         self._analysis_in_progress = True
-    #         total_msgs = await self.db_manager.get_total_message_count(self.mac_address)
-    #         last_count = await self.db_manager.get_last_analysis_count(self.mac_address)
+    async def _try_auto_analysis(self):
+        """检查是否需要自动触发分析"""
+        if self._analysis_in_progress or not self.db_manager or not self.mac_address:
+            return
+        try:
+            self._analysis_in_progress = True
+            total_msgs = await self.db_manager.get_total_message_count(self.mac_address)
+            last_count = await self.db_manager.get_last_analysis_count(self.mac_address)
 
-    #         # 首次触发：有消息且从未分析过
-    #         if last_count == 0 and total_msgs > 0:
-    #             print(f"🔔 首次自动分析：当前总消息数 {total_msgs}")
-    #             await summarize_with_history(self.mac_address, 100, self.db_manager)
-    #             await generate_persona_analysis(self.mac_address, self.db_manager)
-    #             await self.db_manager.set_last_analysis_count(self.mac_address, total_msgs)
+            # 首次触发：有消息且从未分析过
+            if last_count == 0 and total_msgs > 0:
+                print(f"🔔 首次自动分析：当前总消息数 {total_msgs}")
+                await summarize_with_history(self.mac_address, 100, self.db_manager)
+                await generate_persona_analysis(self.mac_address, self.db_manager)
+                await self.db_manager.set_last_analysis_count(self.mac_address, total_msgs)
 
-    #         # 增量触发：每增长50条
-    #         elif total_msgs >= last_count + 50:
-    #             print(f"🔔 增量自动分析：总消息 {total_msgs}，上次分析时 {last_count}")
-    #             await summarize_with_history(self.mac_address, 100, self.db_manager)
-    #             await generate_persona_analysis(self.mac_address, self.db_manager)
-    #             await self.db_manager.set_last_analysis_count(self.mac_address, total_msgs)
+            # 增量触发：每增长50条
+            elif total_msgs >= last_count + 50:
+                print(f"🔔 增量自动分析：总消息 {total_msgs}，上次分析时 {last_count}")
+                await summarize_with_history(self.mac_address, 100, self.db_manager)
+                await generate_persona_analysis(self.mac_address, self.db_manager)
+                await self.db_manager.set_last_analysis_count(self.mac_address, total_msgs)
 
-    #     except Exception as e:
-    #         print(f"自动分析失败: {e}")
-    #     finally:
-    #         self._analysis_in_progress = False
+        except Exception as e:
+            print(f"自动分析失败: {e}")
+        finally:
+            self._analysis_in_progress = False
 
     async def handle_server_response(self, response):
         """处理服务器响应"""
@@ -295,7 +295,7 @@ class DialogSession:
                             await self._ensure_conversation()
                             if self.conversation_id and self.db_manager:
                                 await self.db_manager.add_message(self.conversation_id, 'user', user_text)
-                                # asyncio.create_task(self._try_auto_analysis())
+                                asyncio.create_task(self._try_auto_analysis())
 
             if event == 351:
                 text = payload_msg.get('text', '')
@@ -305,7 +305,7 @@ class DialogSession:
                     await self._ensure_conversation()
                     if self.conversation_id and self.db_manager:
                         await self.db_manager.add_message(self.conversation_id, 'AI', full_reply)
-                        # asyncio.create_task(self._try_auto_analysis())
+                        asyncio.create_task(self._try_auto_analysis())
                     self.current_reply_text = ''   
 
             if event == 459:
