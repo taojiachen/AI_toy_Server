@@ -10,7 +10,7 @@ ws_connect_config = {
     "base_url": "wss://openspeech.bytedance.com/api/v3/realtime/dialogue",
     "headers": {
         "X-Api-App-ID": "5008724293",
-        "X-Api-Access-Key": "7K1FFrQQuB273YYP1IO2XrlY8argv5GY",
+        "X-Api-Access-Key": os.getenv("AUDIO_API_ACCESS_KEY"),
         "X-Api-Resource-Id": "volc.speech.dialog",  # 固定值
         "X-Api-App-Key": "PlgvMymc7f3tQnJ6",  # 固定值
         "X-Api-Connect-Id": str(uuid.uuid4()),
