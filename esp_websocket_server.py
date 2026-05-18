@@ -13,6 +13,7 @@ import ctypes
 import struct
 import logging
 from dataclasses import dataclass
+from pathlib import Path
 
 # 添加当前项目目录到系统路径
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -27,6 +28,10 @@ logging.basicConfig(
     ]
 )
 logger = logging.getLogger(__name__)
+
+# 图片保存目录配置（可根据需要修改）
+IMAGE_SAVE_DIR = "task/images"
+Path(IMAGE_SAVE_DIR).mkdir(parents=True, exist_ok=True)
 
 # 加载opus.dll
 try:
@@ -327,6 +332,10 @@ class ESPWebSocketServer:
         # 帧序号跟踪
         self.last_frame_sequence = -1
         
+        # 图片保存目录（确保存在）
+        self.image_dir = IMAGE_SAVE_DIR
+        Path(self.image_dir).mkdir(parents=True, exist_ok=True)
+        
         logger.info("✅ ESP WebSocket服务器初始化完成")
 
     def _create_ssl_context(self):
@@ -408,8 +417,64 @@ class ESPWebSocketServer:
             logger.error(f"❌ 处理消息错误: {e}")
             await self._send_error_response(websocket, "处理消息时出错")
 
+    # ========== 新增：图片处理 ==========
+    async def _handle_image_data(self, websocket: websockets.WebSocketServerProtocol, data: bytes) -> None:
+        """
+        处理 JPEG 二进制数据
+        :param data: JPEG 文件完整二进制数据
+        """
+        # 保存图片
+        filename = self._save_jpeg_image(data)
+        if filename:
+            logger.info(f"📸 收到并保存图片: {filename} ({len(data)} bytes)")
+            # 可选：回复确认消息给客户端
+            await websocket.send(json.dumps({
+                "status": "image_received",
+                "filename": filename,
+                "size": len(data),
+                "timestamp": time.time()
+            }))
+        else:
+            logger.error(f"❌ 图片保存失败，大小 {len(data)} 字节")
+            await self._send_error_response(websocket, "图片保存失败")
+
+    def _save_jpeg_image(self, data: bytes) -> Optional[str]:
+        """
+        保存 JPEG 图片到本地目录
+        :param data: JPEG 二进制数据
+        :return: 保存的文件名，失败返回 None
+        """
+        if not data or len(data) < 2:
+            return None
+        
+        # 简单校验 JPEG 头
+        if data[0] != 0xFF or data[1] != 0xD8:
+            logger.warning(f"无效的 JPEG 头: {data[0]:02X}{data[1]:02X}")
+            return None
+        
+        # 生成唯一文件名：时间戳 + 随机数
+        timestamp = int(time.time() * 1000)  # 毫秒时间戳
+        filename = f"img_{timestamp}.jpg"
+        filepath = os.path.join(self.image_dir, filename)
+        
+        try:
+            with open(filepath, "wb") as f:
+                f.write(data)
+            return filename
+        except Exception as e:
+            logger.error(f"保存图片失败 {filepath}: {e}")
+            return None
+    # ========== 结束图片处理 ==========
+
     async def _handle_audio_data(self, websocket: websockets.WebSocketServerProtocol, data: bytes) -> None:
-        """处理音频数据"""
+        """处理音频数据（以及图片检测）"""
+        # 【新增】检测是否为 JPEG 图片（魔数 0xFF 0xD8）
+        if len(data) >= 2 and data[0] == 0xFF and data[1] == 0xD8:
+            logger.debug("检测到 JPEG 二进制数据，转图片处理")
+            await self._handle_image_data(websocket, data)
+            return
+        
+        # 原有音频帧解析逻辑
         # 解析帧头
         is_valid, msg, header, opus_data = self.frame_parser.parse_frame_header(data)
         if not is_valid:
@@ -457,6 +522,7 @@ class ESPWebSocketServer:
             await self._handle_chat_message(websocket, message)
 
     async def _handle_device_info(self, websocket: websockets.WebSocketServerProtocol, msg_data: dict) -> None:
+        """处理设备信息"""
         mac = msg_data.get('mac', 'Unknown')
         device_type = msg_data.get('device_type', 'ESP32')
         firmware_version = msg_data.get('firmware_version', 'Unknown')
@@ -522,12 +588,13 @@ class ESPWebSocketServer:
             if hasattr(self.dialog_session, 'restart_receive_loop'):
                 await self.dialog_session.restart_receive_loop()
             else:
+                # 备用重启方法
                 await self.dialog_session.client.say_hello()
                 if hasattr(self.dialog_session, '_receive_loop_task') and not self.dialog_session._receive_loop_task.done():
                     self.dialog_session._receive_loop_task.cancel()
                 self.dialog_session._receive_loop_task = asyncio.create_task(self.dialog_session.receive_loop())
             
-            # 重置会话状态标志
+            # 重置状态
             self.dialog_session.is_session_finished = False
             self.dialog_session.is_user_querying = False
             self.dialog_session.is_sending_chat_tts_text = False
@@ -628,7 +695,8 @@ class ESPWebSocketServer:
             "server_running": self.server is not None,
             "active_connections": len(self.active_connections),
             "last_frame_sequence": self.last_frame_sequence,
-            "opus_consecutive_errors": self.opus_decoder.consecutive_error_count if self.opus_decoder else 0
+            "opus_consecutive_errors": self.opus_decoder.consecutive_error_count if self.opus_decoder else 0,
+            "image_save_dir": str(self.image_dir)
         }
 
 # 测试和示例用法
@@ -643,7 +711,7 @@ async def main():
     
     try:
         # 启动服务器
-        logger.info("🚀 启动ESP WebSocket音频服务器...")
+        logger.info("🚀 启动ESP WebSocket音频/图片服务器...")
         await server.start()
     except KeyboardInterrupt:
         logger.info("📥 收到中断信号")
