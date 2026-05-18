@@ -1,6 +1,7 @@
 import os
 import asyncio
 import argparse
+import re
 from concurrent.futures import ThreadPoolExecutor
 from volcenginesdkarkruntime import Ark
 from dotenv import load_dotenv
@@ -18,12 +19,10 @@ client = Ark(
     api_key=CHAT_API_KEY,
 )
 
-# 线程池，用于执行同步阻塞的模型调用，避免卡住事件循环
 _executor = ThreadPoolExecutor(max_workers=2)
 
 
 async def async_create_response(model: str, input_messages: list):
-    """在线程池中运行同步的 client.responses.create，不阻塞 asyncio 事件循环"""
     loop = asyncio.get_running_loop()
     return await loop.run_in_executor(
         _executor,
@@ -31,9 +30,7 @@ async def async_create_response(model: str, input_messages: list):
     )
 
 
-# ---------- 辅助函数 ----------
 def build_persona_prompt(dialog_lines: list, task_stats: dict) -> str:
-    """构建完整的人物画像分析提示词，空数据时自动补默认值"""
     if dialog_lines:
         dialog_text = "\n".join([f"{msg['role']}: {msg['content']}" for msg in dialog_lines])
     else:
@@ -77,7 +74,7 @@ def build_persona_prompt(dialog_lines: list, task_stats: dict) -> str:
 3. 兴趣宇宙（3-5个话题领域及其独特视角）
 4. 行为风格（结合完成率/按时率/案例说明模式，如谨慎规划型、冲动探索型、完美主义型等）
 5. 象征性视觉符号（最能代表孩子的3个具象象征物，如“一只抱着问号的机械狐狸”）
-6. 异常行为预警（首先给出分析结果（正常/异常），然后请指出具体的异常行为（例如系统检测到孩子情绪持续低落或者习惯出现倒退等）并给家长提出温暖的建议帮助家长及时干预）
+6. 异常行为预警（首先给出分析结果（状态：正常/异常），然后请指出具体的异常行为（例如系统检测到孩子情绪持续低落或者习惯出现倒退等）并给家长提出温暖的建议帮助家长及时干预）
 【对话记录】
 {dialog_text}
 
@@ -88,7 +85,6 @@ def build_persona_prompt(dialog_lines: list, task_stats: dict) -> str:
 
 
 def extract_response_text(response) -> str:
-    """从模型响应中提取文本内容"""
     text = ""
     if response.output:
         for item in response.output:
@@ -99,13 +95,7 @@ def extract_response_text(response) -> str:
     return text.strip()
 
 
-# ---------- 对外提供的核心分析函数 ----------
 async def summarize_with_history(mac: str, limit: int, db: AsyncMySQLManager):
-    """
-    读取旧摘要 + 最近对话，生成新的对话上下文摘要并存储到最新会话。
-    - 若旧摘要存在，将其与新对话合并更新；
-    - 否则只基于最新对话生成。
-    """
     dialog_lines = await db.get_recent_messages_by_device(mac, limit)
     if not dialog_lines:
         print("没有对话记录，跳过总结。")
@@ -113,13 +103,11 @@ async def summarize_with_history(mac: str, limit: int, db: AsyncMySQLManager):
 
     dialog_text = "\n".join([f"{msg['role']}: {msg['content']}" for msg in dialog_lines])
 
-    # 获取旧摘要
     conversation = await db.get_device_latest_conversation(mac)
     old_summary = ""
     if conversation and conversation.get('summary_context'):
         old_summary = conversation['summary_context']
 
-    # 构建提示词
     if old_summary:
         prompt = f"""你是一个专业的对话摘要助手。下面是一份关于小朋友的“熟人档案”以及最新对话记录。
 请结合旧档案和新对话，更新这份档案，确保保留所有关键信息，并将新对话中出现的新信息（名字、爱好、重要事件等）补充进去。
@@ -150,7 +138,6 @@ async def summarize_with_history(mac: str, limit: int, db: AsyncMySQLManager):
 {dialog_text}"""
 
     print("📝 正在生成/更新对话上下文总结...")
-    # 使用线程池异步调用，避免阻塞事件循环
     response = await async_create_response(
         model="deepseek-v3-2-251201",
         input_messages=[{"role": "user", "content": prompt}]
@@ -161,7 +148,6 @@ async def summarize_with_history(mac: str, limit: int, db: AsyncMySQLManager):
         print("❌ 总结生成失败，未得到有效文本。")
         return
 
-    # 存储到最新会话
     conv = await db.get_device_latest_conversation(mac)
     if not conv:
         print("设备尚无会话记录，正在创建新会话...")
@@ -175,15 +161,11 @@ async def summarize_with_history(mac: str, limit: int, db: AsyncMySQLManager):
 
 
 async def generate_persona_analysis(mac: str, db: AsyncMySQLManager, limit: int = 100):
-    """
-    独立的人物画像生成函数，基于最近对话和任务统计生成画像并存储到 devices 表。
-    """
     dialog_lines = await db.get_recent_messages_by_device(mac, limit)
     task_stats = await db.get_task_statistics(mac)
 
     prompt = build_persona_prompt(dialog_lines, task_stats)
     print("🎨 正在生成人物画像...")
-    # 使用线程池异步调用
     response = await async_create_response(
         model="deepseek-v3-2-251201",
         input_messages=[{"role": "user", "content": prompt}]
@@ -195,19 +177,31 @@ async def generate_persona_analysis(mac: str, db: AsyncMySQLManager, limit: int 
         if device:
             await db.update_persona(mac, output_text)
             print("🖼️ 人物画像已更新到数据库。")
+
+            # 解析异常并广播
+            alert_match = re.search(r'状态[：:]\s*(正常|异常)', output_text)
+            if alert_match and alert_match.group(1) == '异常':
+                pattern = r'异常行为预警[：:]\s*(.*?)(?=\n\d+\.|\Z)'
+                match = re.search(pattern, output_text, re.DOTALL)
+                alert_content = match.group(1).strip() if match else "检测到异常状态"
+                alert_data = {
+                    "type": "abnormal_alert",
+                    "mac": mac,
+                    "status": "异常",
+                    "description": alert_content
+                }
+                if hasattr(generate_persona_analysis, 'http_server') and generate_persona_analysis.http_server:
+                    await generate_persona_analysis.http_server.broadcast_alert(mac, alert_data)
         else:
             print(f"设备 {mac} 不存在，跳过画像存储。")
     else:
         print("❌ 人物画像生成失败。")
 
 
-# ---------- 原有的命令行用总结函数（现在直接调用 summarize_with_history）----------
 async def summarize_dialog_context(mac: str, limit: int, db: AsyncMySQLManager):
-    """命令行 --summarize 模式使用的总结函数，直接调用带历史版本"""
     await summarize_with_history(mac, limit, db)
 
 
-# ---------- 命令行入口 ----------
 async def main():
     parser = argparse.ArgumentParser(description="生成儿童人物画像或总结对话上下文")
     parser.add_argument("--mac", type=str, default=os.getenv("DEVICE_MAC", ""),
@@ -221,7 +215,6 @@ async def main():
     if not args.mac:
         raise RuntimeError("请通过 --mac 或环境变量 DEVICE_MAC 指定设备 MAC 地址")
 
-    # 初始化数据库
     db = AsyncMySQLManager(config.db_config)
     await db.ensure_database()
     await db.create_pool()

@@ -123,6 +123,9 @@ class DialogSession:
         self.audio_buffer = b''
         self.esp_server = None
 
+        # 紧急模式标志
+        self.emergency_mode = False
+
         signal.signal(signal.SIGINT, self._keyboard_signal)
         self.audio_queue = queue.Queue()
         if not self.is_audio_file_input:
@@ -150,19 +153,16 @@ class DialogSession:
         print("ESP服务器引用已设置")
 
     async def _ensure_conversation(self):
-        """确保存在一个活跃会话（未结束），所有消息都归入同一个会话"""
         if self.conversation_id:
             return self.conversation_id
         if not self.db_manager or not self.mac_address:
             return None
         try:
-            # 查找设备下是否有未结束的会话
             conv = await self.db_manager.get_device_latest_conversation(self.mac_address)
             if conv and conv.get('ended_at') is None:
                 self.conversation_id = conv['id']
                 print(f"✅ 复用现有会话，conversation_id={self.conversation_id}")
             else:
-                # 创建新会话
                 self.conversation_id = await self.db_manager.create_conversation(self.mac_address)
                 print(f"🆕 创建新会话，conversation_id={self.conversation_id}")
             return self.conversation_id
@@ -171,7 +171,6 @@ class DialogSession:
             return None
 
     async def _try_auto_analysis(self):
-        """检查自上次分析后新增消息数，达到50条则触发分析"""
         if self._analysis_in_progress or not self.db_manager or not self.mac_address:
             return
         try:
@@ -186,7 +185,6 @@ class DialogSession:
                 await generate_persona_analysis(self.mac_address, self.db_manager)
                 await self.db_manager.set_last_analysis_count(self.mac_address, total_msgs)
                 print(f"✅ 分析完成，last_analysis_count 更新为 {total_msgs}")
-                # 触发 AI 图片生成任务
                 asyncio.create_task(generate_and_save_images(self.mac_address, self.db_manager))
                 print("🎨 已触发 AI 图片生成任务")
         except Exception as e:
@@ -195,7 +193,6 @@ class DialogSession:
             self._analysis_in_progress = False
 
     async def handle_server_response(self, response):
-        # 保持不变，仅修改了 _ensure_conversation 和 _try_auto_analysis 的调用
         if response['message_type'] == 'SERVER_ACK' and isinstance(response.get('payload_msg'), bytes):
             print(f"\n接收到音频数据: {len(response['payload_msg'])} 字节")
             audio_data = response['payload_msg']
@@ -211,7 +208,12 @@ class DialogSession:
 
             self.current_audio_buffer += audio_data
 
+            # 转发音频到单片机（紧急模式下丢弃）
             if self.real_time_sending and self.esp_server and hasattr(self.esp_server, 'active_connections'):
+                if self.emergency_mode:
+                    # 紧急模式：丢弃 AI 音频，清空缓冲
+                    self.accumulated_buffer = b''
+                    return
                 self.accumulated_buffer += audio_data
                 while len(self.accumulated_buffer) >= 960:
                     chunk = self.accumulated_buffer[:960]
@@ -291,7 +293,7 @@ class DialogSession:
                         await self.db_manager.add_message(self.conversation_id, 'AI', self.current_reply_text)
                     self.current_reply_text = ''
                 print("收到音频结束事件，发送剩余音频数据")
-                if len(self.accumulated_buffer) > 0:
+                if not self.emergency_mode and len(self.accumulated_buffer) > 0:
                     await asyncio.gather(
                         *[conn.send(self.accumulated_buffer) for conn in self.esp_server.active_connections],
                         return_exceptions=True
@@ -374,12 +376,6 @@ class DialogSession:
         self.is_recording = False
         self.is_playing = False
         self.is_running = False
-        # 注意：不再调用 end_conversation，保持会话活跃以便跨轮对话累积
-        # if self.conversation_id and self.db_manager:
-        #     try:
-        #         await self.db_manager.end_conversation(self.conversation_id)
-        #     except Exception as e:
-        #         print(f"结束会话失败: {e}")
 
     async def receive_loop(self):
         try:
